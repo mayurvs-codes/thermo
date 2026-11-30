@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 1: Basic Concepts, Work, Heat and First Law (Closed System) - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:1em 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:.85em;opacity:.8}
+:root{--u:#c0392b}:root{--u:#c0392b}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#what">1. What thermodynamics is about</a><a class="i2" href="#system">2. System, surroundings and boundary (slides p4-11)</a><a class="i3" href="#types">Types of systems</a><a class="i2" href="#micro">3. Two ways to describe matter (slides p12-14)</a><a class="i2" href="#property">4. Properties, state, path, process, cycle (slides p15-17, 24, 27)</a><a class="i2" href="#equilibrium">5. Thermodynamic equilibrium (slide p23)</a><a class="i2" href="#quasi">6. Quasi-static (quasi-equilibrium) process (slide p25)</a><a class="i2" href="#pure">7. Pure substance and phases (slides p33-35)</a><a class="i2" href="#recap">Quick recap</a><a class="i2" href="#temperature">8. Temperature and the zeroth law (slides p40-47)</a><a class="i3" href="#equality">Equality of temperature</a><a class="i3" href="#zeroth">Zeroth law of thermodynamics</a><a class="i2" href="#measure">9. How temperature is measured (slides p48-54)</a><a class="i3" href="#s-1-thermometers-and-thermometric-properti">1. Thermometers and thermometric properties</a><a class="i3" href="#s-2-reference-points">2. Reference points</a><a class="i3" href="#scale">3. Forming a scale (linear case, step by step)</a><a class="i2" href="#idealgas">10. Ideal gas and the ideal gas temperature scale (slides p63-72)</a><a class="i2" href="#gasthermo">11. Reference points and gas thermometers (slides p56-72)</a><a class="i3" href="#fixedpoints">Why one fixed point replaced two</a><a class="i3" href="#cvgt">Constant volume and constant pressure gas thermometers</a><a class="i3" href="#igscale">The ideal gas temperature scale (extrapolation to zero pressure)</a><a class="i3" href="#scaleex">Worked example: a linear scale on a non-linear property (slides p83-85)</a><a class="i2" href="#energy">12. Reversibility, energy, point and path functions (slides p20-35)</a><a class="i3" href="#names">Processes with a special name</a><a class="i3" href="#reversible">Reversible and irreversible processes</a><a class="i3" href="#cycles">Cycle: mechanical and thermodynamic</a><a class="i3" href="#stored">Energy: stored and in transition</a><a class="i3" href="#pointpath">Point functions and path functions</a><a class="i2" href="#work">13. Work (slides p96-113)</a><a class="i3" href="#workdef">What counts as work</a><a class="i3" href="#worksign">Sign convention</a><a class="i2" href="#pdv">14. Moving boundary (pdV) work (slides p105-111)</a><a class="i3" href="#processes">The five standard processes</a><a class="i3" href="#pdvex">Worked example: polytropic compression (slides p130-131)</a><a class="i2" href="#otherwork">15. Other forms of work (slides p112-113, p156-158)</a><a class="i3" href="#free">Free (unrestrained) expansion</a><a class="i2" href="#heat">16. Heat (slides p114-121)</a><a class="i3" href="#walls">Walls</a><a class="i3" href="#heatwork">Heat and work compared</a><a class="i2" href="#gaslaws">17. Ideal gas and Avogadro&#x27;s law (slides p160-169)</a><a class="i2" href="#firstlaw">18. First law for a cycle (slides p171-182)</a><a class="i3" href="#joule">Joule&#x27;s experiment</a><a class="i3" href="#statement">Statement</a><a class="i2" href="#property-e">19. Energy is a property (slides p183-188)</a><a class="i2" href="#forms">20. What stored energy is made of (slides p190-198)</a><a class="i2" href="#enthalpy">21. Flow energy, enthalpy and specific heats (slides p199-205)</a><a class="i2" href="#pmm1">22. Isolated system and PMM1 (slides p206-207)</a><a class="i2" href="#cycleex">23. Worked cycle example (slides p240-245)</a><a class="i2" href="#recap2">Recap of topics 11-23</a><a class="i2" href="#n-tips">24. Which method to use, and exam tips</a></div></details></div><div class="row2"><a href="Unit-1_Notes.html" class="on">Notes</a><a href="Unit-1_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-1_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><span class="off">PYQs</span><a href="Unit-1_Derivations.html">Derivations</a><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#what">1. What thermodynamics is about</a><a class="i2" href="#system">2. System, surroundings and boundary (slides p4-11)</a><a class="i3" href="#types">Types of systems</a><a class="i2" href="#micro">3. Two ways to describe matter (slides p12-14)</a><a class="i2" href="#property">4. Properties, state, path, process, cycle (slides p15-17, 24, 27)</a><a class="i2" href="#equilibrium">5. Thermodynamic equilibrium (slide p23)</a><a class="i2" href="#quasi">6. Quasi-static (quasi-equilibrium) process (slide p25)</a><a class="i2" href="#pure">7. Pure substance and phases (slides p33-35)</a><a class="i2" href="#recap">Quick recap</a><a class="i2" href="#temperature">8. Temperature and the zeroth law (slides p40-47)</a><a class="i3" href="#equality">Equality of temperature</a><a class="i3" href="#zeroth">Zeroth law of thermodynamics</a><a class="i2" href="#measure">9. How temperature is measured (slides p48-54)</a><a class="i3" href="#s-1-thermometers-and-thermometric-properti">1. Thermometers and thermometric properties</a><a class="i3" href="#s-2-reference-points">2. Reference points</a><a class="i3" href="#scale">3. Forming a scale (linear case, step by step)</a><a class="i2" href="#idealgas">10. Ideal gas and the ideal gas temperature scale (slides p63-72)</a><a class="i2" href="#gasthermo">11. Reference points and gas thermometers (slides p56-72)</a><a class="i3" href="#fixedpoints">Why one fixed point replaced two</a><a class="i3" href="#cvgt">Constant volume and constant pressure gas thermometers</a><a class="i3" href="#igscale">The ideal gas temperature scale (extrapolation to zero pressure)</a><a class="i3" href="#scaleex">Worked example: a linear scale on a non-linear property (slides p83-85)</a><a class="i2" href="#energy">12. Reversibility, energy, point and path functions (slides p20-35)</a><a class="i3" href="#names">Processes with a special name</a><a class="i3" href="#reversible">Reversible and irreversible processes</a><a class="i3" href="#cycles">Cycle: mechanical and thermodynamic</a><a class="i3" href="#stored">Energy: stored and in transition</a><a class="i3" href="#pointpath">Point functions and path functions</a><a class="i2" href="#work">13. Work (slides p96-113)</a><a class="i3" href="#workdef">What counts as work</a><a class="i3" href="#worksign">Sign convention</a><a class="i2" href="#pdv">14. Moving boundary (pdV) work (slides p105-111)</a><a class="i3" href="#processes">The five standard processes</a><a class="i3" href="#pdvex">Worked example: polytropic compression (slides p130-131)</a><a class="i2" href="#otherwork">15. Other forms of work (slides p112-113, p156-158)</a><a class="i3" href="#free">Free (unrestrained) expansion</a><a class="i2" href="#heat">16. Heat (slides p114-121)</a><a class="i3" href="#walls">Walls</a><a class="i3" href="#heatwork">Heat and work compared</a><a class="i2" href="#gaslaws">17. Ideal gas and Avogadro&#x27;s law (slides p160-169)</a><a class="i2" href="#firstlaw">18. First law for a cycle (slides p171-182)</a><a class="i3" href="#joule">Joule&#x27;s experiment</a><a class="i3" href="#statement">Statement</a><a class="i2" href="#property-e">19. Energy is a property (slides p183-188)</a><a class="i2" href="#forms">20. What stored energy is made of (slides p190-198)</a><a class="i2" href="#enthalpy">21. Flow energy, enthalpy and specific heats (slides p199-205)</a><a class="i2" href="#pmm1">22. Isolated system and PMM1 (slides p206-207)</a><a class="i2" href="#cycleex">23. Worked cycle example (slides p240-245)</a><a class="i2" href="#recap2">Recap of topics 11-23</a><a class="i2" href="#n-tips">24. Which method to use, and exam tips</a></aside><main><h1>Unit 1: Basic Concepts, Work, Heat and First Law (Closed System) - Notes</h1><p>Engineering Thermodynamics and its Applications (UE25ME251A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#what">1. What thermodynamics is about</a><a href="#system">2. System, surroundings and boundary (slides p4-11)</a><a href="#micro">3. Two ways to describe matter (slides p12-14)</a><a href="#property">4. Properties, state, path, process, cycle (slides p15-17, 24, 27)</a><a href="#equilibrium">5. Thermodynamic equilibrium (slide p23)</a><a href="#quasi">6. Quasi-static (quasi-equilibrium) process (slide p25)</a><a href="#pure">7. Pure substance and phases (slides p33-35)</a><a href="#recap">Quick recap</a><a href="#temperature">8. Temperature and the zeroth law (slides p40-47)</a><a href="#measure">9. How temperature is measured (slides p48-54)</a><a href="#idealgas">10. Ideal gas and the ideal gas temperature scale (slides p63-72)</a><a href="#gasthermo">11. Reference points and gas thermometers (slides p56-72)</a><a href="#energy">12. Reversibility, energy, point and path functions (slides p20-35)</a><a href="#work">13. Work (slides p96-113)</a><a href="#pdv">14. Moving boundary (pdV) work (slides p105-111)</a><a href="#otherwork">15. Other forms of work (slides p112-113, p156-158)</a><a href="#heat">16. Heat (slides p114-121)</a><a href="#gaslaws">17. Ideal gas and Avogadro's law (slides p160-169)</a><a href="#firstlaw">18. First law for a cycle (slides p171-182)</a><a href="#property-e">19. Energy is a property (slides p183-188)</a><a href="#forms">20. What stored energy is made of (slides p190-198)</a><a href="#enthalpy">21. Flow energy, enthalpy and specific heats (slides p199-205)</a><a href="#pmm1">22. Isolated system and PMM1 (slides p206-207)</a><a href="#cycleex">23. Worked cycle example (slides p240-245)</a><a href="#recap2">Recap of topics 11-23</a><a href="#n-tips">24. Which method to use, and exam tips</a></div><p>Learning notes in the order of the Unit 1 course material; slide pages refer to <code>Unit-1_All-Slides.pdf</code>. Read a topic here first, then use the <a href="Unit-1_Formulas-and-Methods.html">formula sheet</a>, the <a href="Unit-1_Derivations.html">derivations</a> and the <a href="Unit-1_Question-Bank-Solved.html">question bank</a>. Worked examples are taken from the course material.</p>
+<section class="sec"><h2 id="n-map">0. The unit in one view</h2>
+<p>Thermodynamics studies <strong>energy and its conversions</strong>. Unit 1 builds the language (system, property, state), fixes how temperature is measured, defines the two ways energy crosses a boundary (work and heat) and states the first law for a closed system.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Block</th>
+<th>Topics</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Block">Basic ideas</td><td data-l="Topics"><a href="#what">1-7</a>, <a href="#energy">12</a></td><td data-l="Question it answers">What exactly are we studying, and what describes it?</td></tr>
+<tr><td data-l="Block">Temperature</td><td data-l="Topics"><a href="#temperature">8-11</a></td><td data-l="Question it answers">How do we put a number on hotness?</td></tr>
+<tr><td data-l="Block">Work</td><td data-l="Topics"><a href="#work">13-15</a></td><td data-l="Question it answers">How much energy crosses a moving or other boundary as work?</td></tr>
+<tr><td data-l="Block">Heat and ideal gas</td><td data-l="Topics"><a href="#heat">16-17</a></td><td data-l="Question it answers">What is heat, and how are p, V, T of a gas linked?</td></tr>
+<tr><td data-l="Block">First law</td><td data-l="Topics"><a href="#firstlaw">18-23</a></td><td data-l="Question it answers">How do heat, work and stored energy balance?</td></tr>
+</tbody>
+</table></div>
+<div class="box"><div class="frow"><div class="flab">Four equations carry the unit</div><div class="fml"></div></div><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>273.16</mn><mtext> </mtext><mfrac><mi>p</mi><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mfrac><mspace width="1em"/><mtext>(gas scale, low pressure)</mtext></mrow><annotation encoding="application/x-tex">T=273.16\,\dfrac{p}{p_{tp}}\quad\text{(gas scale, low pressure)}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>T</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>273.16</mn><mtext> </mtext><mfrac><mi>p</mi><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>(gas scale, low</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>pressure)</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}T&amp;=273.16\,\dfrac{p}{p_{tp}}  \\  &amp;\text{(gas scale, low}  \\  &amp;\text{pressure)}\end{aligned}</annotation></semantics></math></span></span></p></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mo>∫</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">W=\int p\,dV</annotation></semantics></math></span></p></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=mRT</annotation></semantics></math></span></p></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">Q=\Delta E+W</annotation></semantics></math></span></p></div></div></div>
+
+</section><section class="sec"><h2 id="what">1. What thermodynamics is about</h2>
+<p><strong>Thermodynamics</strong> is the science of <strong>energy and its conversions</strong>. The word comes from Greek <em>therme</em> (heat) and <em>dynamis</em> (power): it grew out of the effort to turn heat into power in steam engines.</p>
+<p><strong>Why we study it.</strong> Every machine in this course (engine, turbine, refrigerator) moves or converts energy. Thermodynamics answers two questions:</p>
+<ol>
+<li>What is the <em>smallest</em> amount of fuel or electricity we need to get a job done (heating water, cooling a room)?</li>
+<li>What is the <em>largest</em> useful output we can get from a given fuel (power plant, car engine)?</li>
+</ol>
+<p><strong>Everyday picture.</strong> Energy is like money: rupees and dollars are both money but not worth the same. Heat, work and electricity are all energy but not equally useful. Thermodynamics tells us how much of one form we can turn into another.</p>
+<p><strong>Short history (as in the notes).</strong></p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Year</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Year">1698</td><td data-l="Who">Savery</td><td data-l="What">first steam engine, pumped water out of mines</td></tr>
+<tr><td data-l="Year">1712</td><td data-l="Who">Newcomen</td><td data-l="What">improved but costly and unreliable engine</td></tr>
+<tr><td data-l="Year">1765</td><td data-l="Who">Watt</td><td data-l="What">first cheap, reliable steam engine (over six times as efficient as Newcomen's)</td></tr>
+<tr><td data-l="Year">1798</td><td data-l="Who">Rumford</td><td data-l="What">cannon boring produced heat: heat can come from mechanical work</td></tr>
+<tr><td data-l="Year">1824</td><td data-l="Who">Carnot</td><td data-l="What">ideal cycle analysis, <em>Reflections on the Motive Power of Fire</em></td></tr>
+<tr><td data-l="Year">1840s</td><td data-l="Who">Mayer, Joule, Helmholtz</td><td data-l="What">energy is conserved: the <strong>first law</strong></td></tr>
+<tr><td data-l="Year">later</td><td data-l="Who">Clausius</td><td data-l="What">heat does not flow from cold to hot by itself: the <strong>second law</strong></td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="system">2. System, surroundings and boundary (slides p4-11)</h2>
+<p><strong>System.</strong> The quantity of matter or the region in space chosen for study. It is like the <em>free-body diagram</em> in mechanics: before we apply the law we must say what is inside the diagram.</p>
+<p><strong>Surroundings.</strong> Everything outside the system.</p>
+<p><strong>Boundary.</strong> The surface that separates them. A boundary can be <strong>real or imaginary</strong>, and <strong>fixed or moving</strong>.</p>
+<ul>
+<li>Air in a room as the system: floor, walls and ceiling are real boundaries; the plane across the open doorway is an imaginary boundary.</li>
+<li>Gas in a piston-cylinder: the cylinder walls are fixed, the piston face is a real <strong>moving</strong> boundary.</li>
+</ul>
+<div class="box"><div class="frow"><div class="flab">Rule for every problem</div><div class="fml"><p>choose the system first and say it in words ("system = the gas in the cylinder"). A badly chosen system makes a problem look harder.</p></div></div></div>
+
+<div class="sub"><h3 id="types">Types of systems</h3>
+<p>The type depends on what is allowed to cross the boundary.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" font-family="sans-serif" font-size="13" fill="currentColor">
+<g stroke="currentColor" fill="none" stroke-width="2">
+<rect x="20" y="30" width="170" height="110" rx="6"/>
+<rect x="245" y="30" width="170" height="110" rx="6" stroke-dasharray="7 4"/>
+<rect x="470" y="30" width="170" height="110" rx="6" stroke-width="4"/>
+</g>
+<g stroke="currentColor" stroke-width="2" fill="currentColor">
+<path d="M0 60 L20 60 M14 55 L20 60 L14 65" fill="none"/><path d="M190 100 L210 100 M204 95 L210 100 L204 105" fill="none"/>
+<path d="M225 70 L245 70 M239 65 L245 70 L239 75" fill="none"/><path d="M415 70 L435 70 M429 65 L435 70 L429 75" fill="none"/>
+<path d="M225 115 L245 115 M239 110 L245 115 L239 120" fill="none"/><path d="M415 115 L435 115 M429 110 L435 115 L429 120" fill="none"/>
+</g>
+<text x="105" y="90" text-anchor="middle">CLOSED</text><text x="105" y="108" text-anchor="middle">fixed mass m</text>
+<text x="330" y="90" text-anchor="middle">OPEN</text><text x="330" y="108" text-anchor="middle">mass crosses</text>
+<text x="555" y="90" text-anchor="middle">ISOLATED</text><text x="555" y="108" text-anchor="middle">nothing crosses</text>
+<text x="105" y="165" text-anchor="middle">heat and work only</text>
+<text x="330" y="165" text-anchor="middle">mass, heat and work</text>
+<text x="555" y="165" text-anchor="middle">no mass, heat or work</text>
+<text x="105" y="22" text-anchor="middle">energy crosses</text>
+</svg><figcaption>Closed, open and isolated systems (what may cross the boundary).</figcaption></figure>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>Mass crosses?</th>
+<th>Energy (heat, work) crosses?</th>
+<th>Everyday example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Type"><strong>Closed system</strong> (control mass)</td><td data-l="Mass crosses?">No, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> = constant</td><td data-l="Energy (heat, work) crosses?">Yes</td><td data-l="Everyday example">gas sealed in a piston-cylinder; a closed pressure cooker</td></tr>
+<tr><td data-l="Type"><strong>Open system</strong> (control volume)</td><td data-l="Mass crosses?">Yes</td><td data-l="Energy (heat, work) crosses?">Yes</td><td data-l="Everyday example">hot coffee in an open cup; a turbine, pump, boiler</td></tr>
+<tr><td data-l="Type"><strong>Isolated system</strong></td><td data-l="Mass crosses?">No</td><td data-l="Energy (heat, work) crosses?">No</td><td data-l="Everyday example">an ideal flask; the universe</td></tr>
+</tbody>
+</table></div>
+<p>An isolated system has a fixed mass <strong>and</strong> fixed energy at all times. Most engineering devices (turbine, compressor, nozzle) are open systems; they are studied with a <strong>control volume</strong>, a fixed region in space that fluid flows through.</p>
+</div></section><section class="sec"><h2 id="micro">3. Two ways to describe matter (slides p12-14)</h2>
+<p>A raindrop of 0.1 mm<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> has about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">3.3\times10^{21}</annotation></semantics></math></span> water molecules, far too many to follow one by one.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Macroscopic</th>
+<th>Microscopic</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Idea</td><td data-l="Macroscopic">treat a quantity of matter as a whole, ignoring molecules</td><td data-l="Microscopic">follow the motion and effect of molecules</td></tr>
+<tr><td data-l="">Measured by</td><td data-l="Macroscopic">ordinary instruments, felt by our senses</td><td data-l="Microscopic">cannot be measured with common instruments</td></tr>
+<tr><td data-l="">Example</td><td data-l="Macroscopic">pressure, temperature</td><td data-l="Microscopic">pressure of a gas fluctuates; temperature depends on molecular velocity</td></tr>
+</tbody>
+</table></div>
+<p><strong>This course uses the macroscopic approach.</strong></p>
+<p><strong>Continuum.</strong> Gas molecules are far apart (about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">3\times10^{16}</annotation></semantics></math></span> molecules per mm<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> for O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span> at 1 atm, 20 C) and there is empty space between them. Still, there are so many that we can <strong>ignore the gaps</strong> and treat the substance as continuous matter with no holes. This continuum assumption lets us treat properties as <strong>point functions</strong> that vary smoothly from point to point. It fails only when the system is as small as the gaps between molecules.</p>
+</section><section class="sec"><h2 id="property">4. Properties, state, path, process, cycle (slides p15-17, 24, 27)</h2>
+<p><strong>Property.</strong> Any characteristic of a system (pressure, temperature, volume, mass, viscosity, enthalpy, entropy). A system has thousands of properties; we pick the <strong>smallest set that describes it well</strong> for the job, the way you describe a person differently to the police (height, weight) and to an employer (degree, experience).</p>
+<p><strong>Two kinds of property.</strong></p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Intensive</th>
+<th>Extensive</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Depends on amount of mass?</td><td data-l="Intensive">No</td><td data-l="Extensive">Yes, directly (linearly)</td></tr>
+<tr><td data-l="">Examples</td><td data-l="Intensive">temperature, pressure, specific volume</td><td data-l="Extensive">mass, volume, energy</td></tr>
+</tbody>
+</table></div>
+<p><strong>Test:</strong> cut the system in half. If the value stays the same it is intensive (T, p); if it halves it is extensive (V, m).</p>
+<p><strong>Specific property</strong> = extensive property divided by mass, so it is intensive: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>V</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">v = V/m</annotation></semantics></math></span>.</p>
+<p><strong>State.</strong> The condition of a system as fixed by the values of all its properties. Changing one or more properties changes the state.</p>
+<p><strong>Path, process, cycle.</strong></p>
+<ul>
+<li><strong>Path</strong>: the succession of states a system passes through.</li>
+<li><strong>Process</strong>: the change of state itself; it is the locus (the line) of the path on a property diagram. Like streets in a city: north-south, east-west.</li>
+<li><strong>Cycle</strong>: a series of processes that <strong>returns the system to its initial state</strong> (initial and final states are identical).</li>
+</ul>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" font-family="sans-serif" font-size="14" fill="currentColor">
+<g stroke="currentColor" fill="none" stroke-width="2">
+<path d="M50 230 L50 20 M50 230 L260 230 M45 28 L50 18 L55 28 M252 225 L262 230 L252 235"/>
+<path d="M90 190 Q150 90 215 70" stroke-width="3"/>
+<path d="M340 230 L340 20 M340 230 L540 230 M335 28 L340 18 L345 28 M532 225 L542 230 L532 235"/>
+<path d="M380 180 L500 180 L500 70 L380 70 Z" stroke-width="3"/>
+</g>
+<circle cx="90" cy="190" r="5"/><circle cx="215" cy="70" r="5"/>
+<text x="62" y="206">1</text><text x="225" y="68">2</text><text x="12" y="30">p</text><text x="262" y="250">V</text>
+<text x="105" y="125">process 1-2</text><text x="60" y="260">path = the line joining states</text>
+<text x="302" y="30">p</text><text x="542" y="250">V</text>
+<text x="360" y="196">1</text><text x="505" y="196">2</text><text x="505" y="66">3</text><text x="362" y="66">4</text>
+<text x="395" y="130">cycle 1-2-3-4-1</text><text x="350" y="260">returns to the initial state</text>
+</svg><figcaption>A process joins two states; a cycle returns to the start.</figcaption></figure>
+<p>Usually one property is held constant during a process (constant pressure, constant volume, constant temperature); joining several such processes gives a cycle.</p>
+</section><section class="sec"><h2 id="equilibrium">5. Thermodynamic equilibrium (slide p23)</h2>
+<p>A system is in an <strong>equilibrium state</strong> if its properties do not change with time. Equilibrium has four parts:</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Difference removed</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pressure</td>
+<td>mechanical equilibrium</td>
+</tr>
+<tr>
+<td>temperature</td>
+<td>thermal equilibrium</td>
+</tr>
+<tr>
+<td>concentration of species</td>
+<td>chemical equilibrium</td>
+</tr>
+<tr>
+<td>electrical potential</td>
+<td>electrical equilibrium</td>
+</tr>
+</tbody>
+</table></div>
+<p>When <strong>all</strong> hold, nothing is driving any interaction between system and surroundings: the system is in <strong>thermodynamic equilibrium</strong>. Such a system delivers nothing (like a ball at rest at the bottom of a bowl: nothing left to give).</p>
+</section><section class="sec"><h2 id="quasi">6. Quasi-static (quasi-equilibrium) process (slide p25)</h2>
+<p>"Quasi" means almost, "static" means not moving. A <strong>quasi-static process</strong> is one in which</p>
+<ol>
+<li>the deviation from equilibrium is <strong>infinitesimal</strong> at every instant, and</li>
+<li>every state the system passes through is (very nearly) an <strong>equilibrium state</strong>.</li>
+</ol>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" font-family="sans-serif" font-size="13" fill="currentColor">
+<g stroke="currentColor" fill="none" stroke-width="2">
+<path d="M40 40 L40 190 L180 190 L180 40"/><path d="M40 85 L180 85" stroke-width="4"/>
+<path d="M360 40 L360 190 L500 190 L500 40"/><path d="M360 65 L500 65" stroke-width="4"/>
+</g>
+<g fill="currentColor"><rect x="95" y="58" width="30" height="8"/><rect x="95" y="46" width="30" height="8"/><rect x="95" y="34" width="30" height="8"/><rect x="95" y="22" width="30" height="8"/></g>
+<text x="110" y="140" text-anchor="middle">gas</text>
+<text x="110" y="210" text-anchor="middle">weights removed one by one</text><text x="110" y="15" text-anchor="middle">quasi-static</text>
+<text x="430" y="140" text-anchor="middle">gas</text><text x="430" y="210" text-anchor="middle">all weights removed at once</text><text x="430" y="15" text-anchor="middle">NOT quasi-static</text>
+<g stroke="currentColor" stroke-width="2" fill="none"><path d="M215 112 L320 112 M312 106 L320 112 L312 118"/></g>
+<text x="268" y="104" text-anchor="middle" font-size="11">small steps</text>
+</svg><figcaption>Removing weights one at a time is quasi-static; removing all at once is not.</figcaption></figure>
+<p><strong>Everyday picture.</strong> Climbing down a ladder rung by rung is quasi-static; jumping off the roof is not.</p>
+<p><strong>Why it matters.</strong> Only for a quasi-static process can the whole path be drawn as a line on a property diagram (p-V), and only then can we use a single pressure for the whole gas when calculating work (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\int p\,dV</annotation></semantics></math></span>). A sudden unrestrained expansion has a change of state, but it is not a sustained, controlled delivery of work.</p>
+<p><strong>Common mistake:</strong> thinking a fast process is "quasi-static". It is quasi-static only if the system keeps up with it, so that it is always almost in equilibrium.</p>
+</section><section class="sec"><h2 id="pure">7. Pure substance and phases (slides p33-35)</h2>
+<p><strong>Pure substance.</strong> A substance of <strong>fixed chemical composition throughout</strong> (water, nitrogen, helium). Ice and liquid water together are still a pure substance, because the composition is the same.</p>
+<p><strong>Homogeneous system.</strong> Chemical composition and physical properties are the same throughout, or change continuously from point to point (air in a column under gravity).</p>
+<p><strong>Heterogeneous system.</strong> Two or more homogeneous parts called <strong>phases</strong>, separated by boundaries where properties change abruptly.</p>
+<ul>
+<li>Water with floating ice: 2 phases, same composition, very different properties.</li>
+<li>A sealed tube with liquid mercury, liquid alcohol and the mixed vapour above them: 3 phases.</li>
+</ul>
+<p>A homogeneous system, or a phase, made of several pure substances is a <strong>solution or mixture</strong>. Pure substances and solutions can exist as gas, liquid or solid.</p>
+</section><section class="sec"><h2 id="recap">Quick recap</h2>
+<div class="box"><div class="frow wide"><div class="fml"><ul>
+<li>System = matter or region chosen for study; the rest is surroundings; the separator is the boundary.</li>
+<li>Closed: mass fixed. Open: mass flows. Isolated: neither mass nor energy crosses.</li>
+<li>Intensive (T, p, v) vs extensive (m, V, E); specific property = extensive / mass.</li>
+<li>State = all properties; process = change of state along a path; cycle = returns to the start.</li>
+<li>Thermodynamic equilibrium = mechanical + thermal + chemical (+ electrical).</li>
+<li>Quasi-static = always almost in equilibrium, so the path is a line on a diagram.</li>
+</ul></div></div></div>
+
+</section><section class="sec"><h2 id="temperature">8. Temperature and the zeroth law (slides p40-47)</h2>
+<p><strong>Temperature</strong> is the property that tells us the <strong>degree of hotness</strong> of a system. It is <em>relative</em>: hot coffee is hotter than a block of ice, but ice is hotter than liquid hydrogen.</p>
+<div class="sub"><h3 id="equality">Equality of temperature</h3>
+<p>Two systems have <strong>equal temperature</strong> when nothing observable changes in either one after they are brought into contact. Equal temperature means <strong>thermal equilibrium</strong>: no heat flows between them.</p>
+<p>Note: thermal equilibrium alone is not full thermodynamic equilibrium (pressure or composition may still differ).</p>
+</div><div class="sub"><h3 id="zeroth">Zeroth law of thermodynamics</h3>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>Statement.</strong> If system A is in thermal equilibrium with system C, and system B is in thermal equilibrium with the same system C, then A and B are in thermal equilibrium with each other.</p></div></div><div class="frow wide"><div class="fml"><p>In symbols: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>A</mi></msub><mo>=</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_A = T_C</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>=</mo><msub><mi>T</mi><mi>C</mi></msub><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>T</mi><mi>A</mi></msub><mo>=</mo><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">T_B = T_C \;\Rightarrow\; T_A = T_B</annotation></semantics></math></span>.</p></div></div></div>
+
+<p><strong>Why it matters.</strong> C can be a <strong>thermometer</strong>. If the thermometer reads the same when touched to A and to B, then A and B are at the same temperature, without ever putting A and B together. <strong>Every temperature measurement rests on this law.</strong></p>
+<p><strong>Everyday picture.</strong> Put a clinical thermometer in your mouth: it reaches thermal equilibrium with you, and its reading is your temperature.</p>
+</div></section><section class="sec"><h2 id="measure">9. How temperature is measured (slides p48-54)</h2>
+<p>Measuring temperature needs three things:</p>
+<ol>
+<li>A <strong>reference system</strong> (the thermometer) with a <strong>thermometric property</strong> that changes measurably with temperature.</li>
+<li><strong>Reference points</strong> (fixed points).</li>
+<li>A <strong>temperature scale</strong> linking the property to temperature.</li>
+</ol>
+<div class="sub"><h3 id="s-1-thermometers-and-thermometric-properti">1. Thermometers and thermometric properties</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Thermometric property</th>
+<th>Thermometer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>mercury column in a glass capillary</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>constant-volume gas thermometer</td>
+</tr>
+<tr>
+<td>e.m.f.</td>
+<td>thermocouple</td>
+</tr>
+<tr>
+<td>Electric resistance</td>
+<td>resistance thermometer</td>
+</tr>
+<tr>
+<td>Radiation</td>
+<td>radiation thermometer</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="s-2-reference-points">2. Reference points</h3>
+<p>Distinct, reproducible states that can be set up anywhere on earth.</p>
+<ul>
+<li><strong>Ice point</strong>: ice and water in equilibrium at 101.325 kPa. Celsius value 0 C.</li>
+<li><strong>Steam point</strong>: water and wet steam in equilibrium at 101.325 kPa. Celsius value 100 C.</li>
+</ul>
+</div><div class="sub"><h3 id="scale">3. Forming a scale (linear case, step by step)</h3>
+<p>Take mercury in a glass tube. Assume temperature is a straight-line function of the column length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mi>L</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">T = A L + B</annotation></semantics></math></span></p>
+<p><strong>Celsius.</strong> Ice point: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L=L_{ice}</annotation></semantics></math></span>. Steam point: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">T=100</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L=L_{steam}</annotation></semantics></math></span>.</p>
+<ol>
+<li>From the ice point: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><mi>A</mi><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">0 = A L_{ice} + B</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo>−</mo><mi>A</mi><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">B = -A L_{ice}</annotation></semantics></math></span>.</li>
+<li>From the steam point: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn></mrow><annotation encoding="application/x-tex">100 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>A</mi><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">= A L_{steam} + B </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= A (L_{steam} - L_{ice})</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>100</mn><mrow><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= \dfrac{100}{L_{steam}-L_{ice}}</annotation></semantics></math></span>.</li>
+<li>Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> back:</li>
+</ol>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>C</mi></msub><mo>=</mo><mn>100</mn><mtext> </mtext><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow><mrow><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">T_C = 100\,\frac{L - L_{ice}}{L_{steam} - L_{ice}}</annotation></semantics></math></span></p>
+<p><strong>Fahrenheit.</strong> Ice point 32 F, steam point 212 F (difference 180 F). The same steps give</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo>=</mo><mn>32</mn><mo>+</mo><mn>180</mn><mtext> </mtext><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow><mrow><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">T_F = 32 + 180\,\frac{L - L_{ice}}{L_{steam} - L_{ice}}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>T</mi><mi>F</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>32</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mn>180</mn><mtext> </mtext><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow><mrow><msub><mi>L</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}T_F &amp;= 32   \\  &amp;\quad + 180\,\frac{L - L_{ice}}{L_{steam} - L_{ice}}\end{aligned}</annotation></semantics></math></span></span></p>
+<p><strong>How to remember:</strong> temperature = (value at ice point) + (span between the two fixed points) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span> (fraction of the way the property has moved from its ice-point value to its steam-point value).</p>
+<p><strong>Worked checks from the notes (all recomputed):</strong></p>
+<ol>
+<li><strong>Logarithmic scale</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>X</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">T = A\ln X + B</annotation></semantics></math></span> with ice and steam points. The same two-point method gives
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>100</mn><mtext> </mtext><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mi mathvariant="normal">/</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>X</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">T = 100\,\frac{\ln (X/X_{ice})}{\ln (X_{steam}/X_{ice})}</annotation></semantics></math></span></li>
+<li><strong>Helium gas thermometer</strong>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">T = A + BP</annotation></semantics></math></span>, ice point 1000 mm Hg, steam point 1366 mm Hg. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mi mathvariant="normal">/</mi><mn>366</mn></mrow><annotation encoding="application/x-tex">= 100/366 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0.27322</mn></mrow><annotation encoding="application/x-tex">= 0.27322</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mi>B</mi><mo>×</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">= -B\times 1000 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>273.22</mn></mrow><annotation encoding="application/x-tex">= -273.22</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1060</mn></mrow><annotation encoding="application/x-tex">P = 1060</annotation></semantics></math></span> mm Hg:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>273.224</mn><mo>+</mo><mn>0.273224</mn><mo>×</mo><mn>1060</mn></mrow><annotation encoding="application/x-tex">= -273.224 + 0.273224\times1060 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>16.39</mn><mtext> </mtext><msup><mrow></mrow><mo>∘</mo></msup><mtext>C</mtext></mrow><annotation encoding="application/x-tex">= 16.39\ {}^\circ\text{C}</annotation></semantics></math></span>.</li>
+<li><strong>Thermometer with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>ln</mi><mo rspace="0.17em">⁡</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">T = A + B\ln P</annotation></semantics></math></span></strong>, scale numbers 10 at the ice point (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1.86</mn></mrow><annotation encoding="application/x-tex">P=1.86</annotation></semantics></math></span>) and 120 at the steam point (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>6.81</mn></mrow><annotation encoding="application/x-tex">P=6.81</annotation></semantics></math></span>). <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>110</mn><mi mathvariant="normal">/</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>6.81</mn><mi mathvariant="normal">/</mi><mn>1.86</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 110/\ln(6.81/1.86) </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>84.758</mn></mrow><annotation encoding="application/x-tex">= 84.758</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>10</mn><mo>−</mo><mn>84.758</mn><mi>ln</mi><mo rspace="0.17em">⁡</mo><mn>1.86</mn></mrow><annotation encoding="application/x-tex">= 10 - 84.758\ln 1.86 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>42.599</mn></mrow><annotation encoding="application/x-tex">= -42.599</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>2.3</mn></mrow><annotation encoding="application/x-tex">P = 2.3</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>42.599</mn><mo>+</mo><mn>84.758</mn><mi>ln</mi><mo rspace="0.17em">⁡</mo><mn>2.3</mn></mrow><annotation encoding="application/x-tex">= -42.599 + 84.758\ln 2.3 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>27.997</mn></mrow><annotation encoding="application/x-tex">= 27.997</annotation></semantics></math></span> on that scale.</li>
+</ol>
+<p><em>Note on printed values:</em> the notes show <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo>−</mo><mn>10000</mn><mi mathvariant="normal">/</mi><mn>366</mn></mrow><annotation encoding="application/x-tex">A = -10000/366</annotation></semantics></math></span> in worked check 2 (it should be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>100000</mn><mi mathvariant="normal">/</mi><mn>366</mn></mrow><annotation encoding="application/x-tex">-100000/366 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>273.22</mn></mrow><annotation encoding="application/x-tex">= -273.22</annotation></semantics></math></span>) and give 16.372 C (rounded constants); with unrounded constants the result is 16.39 C. The notes' lines "<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_{ice}=0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">P_{ice}=10</annotation></semantics></math></span>" in check 3 should read "scale number 10 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1.86</mn></mrow><annotation encoding="application/x-tex">P=1.86</annotation></semantics></math></span>". These differences are logged as Flagged F6.</p>
+</div></section><section class="sec"><h2 id="idealgas">10. Ideal gas and the ideal gas temperature scale (slides p63-72)</h2>
+<p><strong>Ideal gas.</strong> A theoretical gas of many randomly moving <strong>point particles</strong> that do not interact except in perfectly elastic collisions. It follows the ideal gas law <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV = nRT</annotation></semantics></math></span> (more on this in the ideal gas topic).</p>
+<p><strong>Ideal-gas thermometer (constant volume).</strong> Put a small, fixed amount of gas (helium) in a rigid bulb. The gas is at low density, so it behaves ideally. At constant volume <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∝</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">p \propto T</annotation></semantics></math></span>, so measuring pressure gives temperature.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="sans-serif" font-size="13" fill="currentColor">
+<g stroke="currentColor" fill="none" stroke-width="2">
+<rect x="30" y="120" width="120" height="100" rx="6"/>
+<circle cx="90" cy="155" r="30"/>
+<path d="M90 125 L90 70 Q90 50 120 50 L240 50 L240 85"/>
+<rect x="225" y="85" width="30" height="110"/>
+<rect x="400" y="30" width="30" height="165"/>
+<path d="M240 195 L240 225 L415 225 L415 195" stroke-dasharray="5 3"/>
+</g>
+<rect x="226" y="120" width="28" height="75" opacity=".35"/><rect x="401" y="70" width="28" height="125" opacity=".35"/>
+<g stroke="currentColor" stroke-width="1.5"><path d="M255 120 L400 120" stroke-dasharray="4 3"/><path d="M430 70 L460 70" stroke-dasharray="4 3"/><path d="M450 70 L450 120 M445 78 L450 70 L455 78 M445 112 L450 120 L455 112" fill="none"/></g>
+<text x="465" y="100">h</text><text x="90" y="170" text-anchor="middle">gas</text>
+<text x="90" y="238" text-anchor="middle">system at unknown T</text><text x="320" y="245" text-anchor="middle">mercury, flexible tube</text>
+<text x="415" y="20" text-anchor="middle">open to air</text><text x="215" y="38" text-anchor="middle">level kept at a mark</text>
+</svg><figcaption>Constant-volume gas thermometer: the height difference h of the mercury levels measures the gas pressure.</figcaption></figure>
+<p><strong>Calibration.</strong> Use the <strong>triple point of water</strong> (water, ice and vapour together in a closed vessel) as the single standard reference. By definition it is <strong>273.16 K</strong>. Put the bulb in the triple-point cell and read the pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>r</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{tri}</annotation></semantics></math></span>. Put it in the unknown system and read <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>273.16</mn><mtext> K</mtext><mo>×</mo><mfrac><mi>p</mi><msub><mi>p</mi><mrow><mi>t</mi><mi>r</mi><mi>i</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">T = 273.16\ \text{K}\times\frac{p}{p_{tri}}</annotation></semantics></math></span></p>
+<p>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is half of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>r</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{tri}</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>273.16</mn></mrow><annotation encoding="application/x-tex">T = \tfrac12\times273.16</annotation></semantics></math></span> K.</p>
+<p><strong>Why this matters.</strong> The ideal-gas temperature scale <strong>coincides with the Kelvin (absolute thermodynamic) scale</strong>, the fundamental scale for thermodynamics. So we use the single name <em>Kelvin scale</em>.</p>
+<p><strong>Common mistake:</strong> using Celsius in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=nRT</annotation></semantics></math></span> or in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∝</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">T\propto p</annotation></semantics></math></span>. Always use kelvin for these.</p>
+</section><section class="sec"><h2 id="gasthermo">11. Reference points and gas thermometers (slides p56-72)</h2>
+<div class="sub"><h3 id="fixedpoints">Why one fixed point replaced two</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Before 1954</th>
+<th>After 1954</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Fixed points</td><td data-l="Before 1954">two: ice point and steam point</td><td data-l="After 1954">one: <strong>triple point of water</strong></td></tr>
+<tr><td data-l="">Value</td><td data-l="Before 1954">0 C and 100 C</td><td data-l="After 1954">273.16 K (0.01 C)</td></tr>
+<tr><td data-l="">Problem or advantage</td><td data-l="Before 1954">pure ice and air-saturated water are hard to bring into equilibrium (melting ice surrounds itself with pure water); the steam point is very sensitive to pressure</td><td data-l="After 1954">ice, liquid water and vapour together is an <strong>easily reproducible</strong> state</td></tr>
+</tbody>
+</table></div>
+<p>With one fixed point, a scale is simply proportional to the thermometric property <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">T = AX</annotation></semantics></math></span>:</p>
+<ol>
+<li>At the triple point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>273.16</mn><mo>=</mo><mi>A</mi><mtext> </mtext><msub><mi>X</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">273.16 = A\,X_{tp}</annotation></semantics></math></span>.</li>
+<li>So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>273.16</mn><mi mathvariant="normal">/</mi><msub><mi>X</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A = 273.16/X_{tp}</annotation></semantics></math></span>.</li>
+</ol>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>273.16</mn><mtext> </mtext><mfrac><mi>X</mi><msub><mi>X</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mfrac><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T = 273.16\,\frac{X}{X_{tp}}\ \text{K}</annotation></semantics></math></span></p></div></div></div>
+
+<p>If different kinds of thermometer use this formula on the same system, their readings differ noticeably. <strong>Gas thermometers agree most closely</strong>, so a gas is the standard thermometric substance.</p>
+</div><div class="sub"><h3 id="cvgt">Constant volume and constant pressure gas thermometers</h3>
+<p>Both come from the ideal gas equation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV = mRT</annotation></semantics></math></span>:</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Thermometer</th>
+<th>Held constant</th>
+<th>Gives</th>
+<th>Thermometric property</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Thermometer">Constant volume</td><td data-l="Held constant"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span></td><td data-l="Gives"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>V</mi><mrow><mi>m</mi><mi>R</mi></mrow></mfrac></mstyle><mtext> </mtext><mi>p</mi></mrow><annotation encoding="application/x-tex">T = \dfrac{V}{mR}\,p</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∝</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">T\propto p</annotation></semantics></math></span></td><td data-l="Thermometric property">pressure</td></tr>
+<tr><td data-l="Thermometer">Constant pressure</td><td data-l="Held constant"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span></td><td data-l="Gives"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>p</mi><mrow><mi>m</mi><mi>R</mi></mrow></mfrac></mstyle><mtext> </mtext><mi>V</mi></mrow><annotation encoding="application/x-tex">T = \dfrac{p}{mR}\,V</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∝</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">T\propto V</annotation></semantics></math></span></td><td data-l="Thermometric property">volume</td></tr>
+</tbody>
+</table></div>
+<p>Pressure changes are easier to measure than volume changes, so the <strong>constant volume gas thermometer is the standard</strong>.</p>
+<p><strong>Working (constant volume).</strong> The gas bulb sits in the bath whose temperature is wanted. It is connected to a mercury U-tube with a flexible hose. When the gas warms and pushes the mercury down, the open tube is <strong>raised or lowered</strong> until the mercury in the gas-side tube is back at the zero mark, so the gas volume is the same as before. The height difference <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> then gives the pressure, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>p</mi><mrow><mi>a</mi><mi>t</mi><mi>m</mi></mrow></msub><mo>+</mo><mi>ρ</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">p = p_{atm} + \rho g h</annotation></semantics></math></span>.</p>
+</div><div class="sub"><h3 id="igscale">The ideal gas temperature scale (extrapolation to zero pressure)</h3>
+<ol>
+<li>Put the bulb (say hydrogen) in a triple-point cell and fill gas until <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">p_{tp} = 1000</annotation></semantics></math></span> mm Hg.</li>
+<li>Put it in the steam point and read <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>s</mi><mi>p</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">p_{sp,1}</annotation></semantics></math></span>. The indicated value is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>p</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">T_{sp,1} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>273.16</mn><mtext> </mtext><msub><mi>p</mi><mrow><mi>s</mi><mi>p</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mi mathvariant="normal">/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">= 273.16\,p_{sp,1}/1000</annotation></semantics></math></span>.</li>
+<li>Remove gas until <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>750</mn></mrow><annotation encoding="application/x-tex">p_{tp} = 750</annotation></semantics></math></span> mm Hg and repeat; then 500 and 250 mm Hg.</li>
+<li>The readings differ slightly, because the gas density is different each time.</li>
+<li>Plot <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{sp}</annotation></semantics></math></span> against <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{tp}</annotation></semantics></math></span> for several gases (O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span>, air, N<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span>, H<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span>) and extend the lines to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_{tp}\to 0</annotation></semantics></math></span>.</li>
+</ol>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="sans-serif" font-size="14" fill="currentColor"><path d="M70 20 L70 230 L420 230" fill="none" stroke="currentColor" stroke-width="2"/><path d="M70 20 l-5 9 M70 20 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M420 230 l-9 -5 M420 230 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="420" y="252" text-anchor="end">pressure at triple point</text><text x="62" y="26" text-anchor="end">T</text><path d="M70 150 L410 150" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/><text x="62" y="155" text-anchor="end">373.15</text><path d="M70 150 L360 65" fill="none" stroke="currentColor" stroke-width="2"/><text x="370" y="70" text-anchor="start">O2</text><path d="M70 150 L360 95" fill="none" stroke="currentColor" stroke-width="2"/><text x="370" y="100" text-anchor="start">air</text><path d="M70 150 L360 122" fill="none" stroke="currentColor" stroke-width="2"/><text x="370" y="127" text-anchor="start">N2</text><path d="M70 150 L360 180" fill="none" stroke="currentColor" stroke-width="2"/><text x="370" y="185" text-anchor="start">H2</text><circle cx="70" cy="150" r="5"/><text x="90" y="215" text-anchor="start">limit as pressure tends to 0</text></svg><figcaption>All gases give the same steam-point temperature as the pressure at the triple point tends to zero.</figcaption></figure>
+<p>All lines meet at <strong>373.15 K</strong>. Low <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{tp}</annotation></semantics></math></span> at fixed volume means low density, and every gas behaves ideally at low density. So</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>273.16</mn><munder><mrow><mi>lim</mi><mo rspace="0.17em">⁡</mo></mrow><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mi>p</mi><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mfrac><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T = 273.16 \lim_{p_{tp}\to0} \frac{p}{p_{tp}}\ \text{K}</annotation></semantics></math></span></p></div></div></div>
+
+<p><strong>Worked example (slide p73).</strong> The limiting ratio of pressure at the steam point to that at the triple point is 1.36605. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>273.16</mn><mo>×</mo><mn>1.36605</mn></mrow><annotation encoding="application/x-tex">= 273.16\times1.36605 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>373.15</mn></mrow><annotation encoding="application/x-tex">= 373.15</annotation></semantics></math></span> K.</p>
+</div><div class="sub"><h3 id="scaleex">Worked example: a linear scale on a non-linear property (slides p83-85)</h3>
+<p>A thermocouple has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0.25</mn><mi>t</mi><mo>−</mo><mn>6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 0.25t - 6\times10^{-4}t^2</annotation></semantics></math></span> (mV), with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> from a gas thermometer. The millivoltmeter is calibrated at ice and steam points. What does it read where the gas thermometer shows 50 C?</p>
+<ol>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_{ice} = 0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>25</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">e_{steam} = 25 - 6 = 19</annotation></semantics></math></span> mV.</li>
+<li>"Calibrated at ice and steam points" means the instrument assumes a straight line between them: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0.19</mn><mtext> </mtext><msup><mi>t</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">e = 0.19\,t^*</annotation></semantics></math></span>.</li>
+<li>The true emf at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">t = 50</annotation></semantics></math></span> C is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.5</mn><mo>−</mo><mn>1.5</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">12.5 - 1.5 = 11</annotation></semantics></math></span> mV.</li>
+<li>Reading: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">t^* </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>11</mn><mi mathvariant="normal">/</mi><mn>0.19</mn></mrow><annotation encoding="application/x-tex">= 11/0.19 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>57.89</mn></mrow><annotation encoding="application/x-tex">= 57.89</annotation></semantics></math></span> C.</li>
+</ol>
+<div class="box"><div class="frow wide"><div class="fml"><p>The instrument shows <strong>57.89 C</strong> instead of 50 C, an error of 15.78 %.</p></div></div></div>
+
+<p><strong>Lesson.</strong> Two scales agree only at the calibration points; in between they follow their own law.</p>
+</div></section><section class="sec"><h2 id="energy">12. Reversibility, energy, point and path functions (slides p20-35)</h2>
+<div class="sub"><h3 id="names">Processes with a special name</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What stays constant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isothermal</td>
+<td>temperature</td>
+</tr>
+<tr>
+<td>Isobaric</td>
+<td>pressure</td>
+</tr>
+<tr>
+<td>Isochoric</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>Isentropic</td>
+<td>entropy</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="reversible">Reversible and irreversible processes</h3>
+<p><strong>Reversible process.</strong> It can be reversed in direction and its path retraced, and at the end <strong>both the system and the surroundings</strong> are back in their original states. A quasi-static process is treated as reversible in this course because its path can be traced and retraced.</p>
+<p><strong>Irreversible process.</strong> Its path is not known, so it cannot be retraced.</p>
+</div><div class="sub"><h3 id="cycles">Cycle: mechanical and thermodynamic</h3>
+<p>A <strong>cyclic process</strong> returns the system to its original state.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Mechanical cycle</th>
+<th>Thermodynamic cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">What repeats</td><td data-l="Mechanical cycle">the <strong>position</strong> of the machine parts</td><td data-l="Thermodynamic cycle">the <strong>state</strong> of the working substance</td></tr>
+<tr><td data-l="">Example</td><td data-l="Mechanical cycle">a piston completes a mechanical cycle every two strokes</td><td data-l="Thermodynamic cycle">the water and steam in a power plant</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="stored">Energy: stored and in transition</h3>
+<p><strong>Energy</strong> is the capacity to do work.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Stored energy</th>
+<th>Energy in transition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Where it is</td><td data-l="Stored energy">inside the system boundary</td><td data-l="Energy in transition">seen only while crossing the boundary</td></tr>
+<tr><td data-l="">Examples</td><td data-l="Stored energy">kinetic, potential, chemical, internal energy</td><td data-l="Energy in transition">heat, work</td></tr>
+<tr><td data-l="">Kind of quantity</td><td data-l="Stored energy">property (point function)</td><td data-l="Energy in transition">not a property (path function)</td></tr>
+</tbody>
+</table></div>
+<p><strong>Everyday picture.</strong> Money in your account is stored; a payment exists only while it is being transferred.</p>
+</div><div class="sub"><h3 id="pointpath">Point functions and path functions</h3>
+<p><strong>Point function:</strong> its value depends only on the <strong>state</strong>, not on how the state was reached. All properties are point functions (p, T, V).</p>
+<p><strong>Path function:</strong> its value depends on the <strong>path</strong> followed. Heat and work are path functions.</p>
+<p>Take a system from state 1 to state 2 along path A or path B. The pressure and volume at 1 and 2 are the same for both, but the heat and work are different.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Point function (property)</th>
+<th>Path function</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Depends on</td><td data-l="Point function (property)">end states only</td><td data-l="Path function">the path</td></tr>
+<tr><td data-l="">Differential</td><td data-l="Point function (property)">exact: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">dp</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">dV</annotation></semantics></math></span></td><td data-l="Path function">inexact: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\delta Q</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\delta W</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Integral from 1 to 2</td><td data-l="Point function (property)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mi>d</mi><mi>V</mi><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\int_1^2 dV = V_2 - V_1</annotation></semantics></math></span></td><td data-l="Path function"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mi>δ</mi><mi>W</mi><mo>=</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\int_1^2 \delta W = W_{1-2}</annotation></semantics></math></span> (never <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub><mo>−</mo><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_2 - W_1</annotation></semantics></math></span>)</td></tr>
+<tr><td data-l="">Over a cycle</td><td data-l="Point function (property)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∮</mo><mi>d</mi><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\oint dp = 0</annotation></semantics></math></span></td><td data-l="Path function"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∮</mo><mi>δ</mi><mi>W</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\oint \delta W \ne 0</annotation></semantics></math></span> in general</td></tr>
+</tbody>
+</table></div>
+<div class="box"><div class="frow"><div class="flab">Test for a property</div><div class="fml"><p>if the cyclic integral of a quantity is zero, it is a property of the system. If it is not zero, it is not.</p></div></div></div>
+
+<p><strong>Common mistake:</strong> writing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">W_2</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span>. A system does not <em>have</em> work or heat at a state.</p>
+</div></section><section class="sec"><h2 id="work">13. Work (slides p96-113)</h2>
+<div class="sub"><h3 id="workdef">What counts as work</h3>
+<p>In mechanics, work is force times the distance moved by its point of application. Thermodynamics needs a definition that can be tested at a <strong>boundary</strong>:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>Work is said to be done by a system if the sole effect external to the system can be reduced to the raising of a weight.</strong></p></div></div></div>
+
+<p>The definition does not say a weight <em>is</em> raised; it says the whole outside effect <em>could</em> be turned into that.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 220" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="20" y="20" width="250" height="170" fill="none" opacity="1" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><rect x="45" y="100" width="90" height="60" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="90" y="135" text-anchor="middle">battery</text><rect x="160" y="40" width="80" height="40" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="200" y="65" text-anchor="middle">motor</text><path d="M70 100 L70 52 L160 52" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 100 L110 70 L160 70" fill="none" stroke="currentColor" stroke-width="2"/><path d="M240 60 L300 60" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="305" cy="40" rx="6" ry="20" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="305" cy="80" rx="6" ry="20" fill="none" stroke="currentColor" stroke-width="2"/><text x="305" y="120" text-anchor="middle">fan</text><text x="145" y="208" text-anchor="middle">system boundary</text><text x="345" y="65" text-anchor="middle">→</text><circle cx="400" cy="60" r="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="400" y="28" text-anchor="middle">pulley</text><path d="M418 60 L418 140" fill="none" stroke="currentColor" stroke-width="2"/><rect x="400" y="140" width="36" height="28" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="418" y="190" text-anchor="middle">weight raised</text></svg><figcaption>A battery driving a fan: replace the fan by a pulley and the same energy raises a weight, so it is work.</figcaption></figure>
+</div><div class="sub"><h3 id="worksign">Sign convention</h3>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th>Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work done <strong>by</strong> the system</td>
+<td>positive</td>
+</tr>
+<tr>
+<td>Work done <strong>on</strong> the system</td>
+<td>negative</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unit: J or kJ. Rate of work (power): J/s = W.</p>
+</div></section><section class="sec"><h2 id="pdv">14. Moving boundary (pdV) work (slides p105-111)</h2>
+<p>A gas in a cylinder is moved from state 1 to state 2 <strong>quasi-statically</strong>. For a small piston movement <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">dS</annotation></semantics></math></span>:</p>
+<ol>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi><mo>=</mo><mi>F</mi><mtext> </mtext><mi>d</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\delta W = F\,dS</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>p</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">F = pA</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi><mo>=</mo><mi>p</mi><mi>A</mi><mtext> </mtext><mi>d</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\delta W = pA\,dS</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mtext> </mtext><mi>d</mi><mi>S</mi><mo>=</mo><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">A\,dS = dV</annotation></semantics></math></span></li>
+</ol>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mi>W</mi><mo>=</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi><mspace width="2em"/><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\delta W = p\,dV \qquad W_{1-2} = \int_1^2 p\,dV</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>δ</mi><mi>W</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\delta W &amp;= p\,dV  \\  W_{1-2} &amp;= \int_1^2 p\,dV\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p>The integral can be done only if we know how <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> depends on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span>. That relation <strong>is</strong> the path.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="sans-serif" font-size="14" fill="currentColor"><path d="M60 20 L60 230 L420 230" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60 20 l-5 9 M60 20 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M420 230 l-9 -5 M420 230 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="432" y="252" text-anchor="end">V</text><text x="52" y="26" text-anchor="end">p</text><path d="M110 60 C 160 40 300 40 360 170" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 60 L360 170" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 60 C 130 150 230 190 360 170" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="110" cy="60" r="5"/><circle cx="360" cy="170" r="5"/><text x="103" y="50" text-anchor="middle">1</text><text x="374" y="168" text-anchor="middle">2</text><text x="285" y="62" text-anchor="middle">A</text><text x="262" y="122" text-anchor="middle">B</text><text x="190" y="186" text-anchor="middle">C</text><path d="M110 60 L110 230" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/><path d="M360 170 L360 230" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/><text x="110" y="250" text-anchor="middle">V1</text><text x="340" y="250" text-anchor="middle">V2</text></svg><figcaption>The area under the curve is the work; paths A, B and C between the same states give three different areas.</figcaption></figure>
+<p>So <strong>work is a path function</strong>. Write it <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{1-2}</annotation></semantics></math></span>.</p>
+<div class="sub"><h3 id="processes">The five standard processes</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Process</th>
+<th>Relation between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span></th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{1-2}</annotation></semantics></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Process">Isothermal</td><td data-l="Relation between p and V"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p_1V_1 = p_2V_2</annotation></semantics></math></span></td><td data-l="W1-2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mi>ln</mi><mo rspace="0.17em">⁡</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">p_1V_1\ln\dfrac{V_2}{V_1}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Process">Adiabatic</td><td data-l="Relation between p and V"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mi>γ</mi></msubsup><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mi>γ</mi></msubsup></mrow><annotation encoding="application/x-tex">p_1V_1^{\gamma} = p_2V_2^{\gamma}</annotation></semantics></math></span></td><td data-l="W1-2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{p_1V_1 - p_2V_2}{\gamma - 1}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Process">Polytropic</td><td data-l="Relation between p and V"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mi>n</mi></msubsup><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">p_1V_1^{n} = p_2V_2^{n}</annotation></semantics></math></span></td><td data-l="W1-2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{p_1V_1 - p_2V_2}{n - 1}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Process">Isochoric</td><td data-l="Relation between p and V"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> constant, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p_1/p_2 = T_1/T_2</annotation></semantics></math></span></td><td data-l="W1-2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Process">Isobaric</td><td data-l="Relation between p and V"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> constant, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">V_1/T_1 = V_2/T_2</annotation></semantics></math></span></td><td data-l="W1-2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(V_2 - V_1)</annotation></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p>(The relation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">pV=</annotation></semantics></math></span> constant is isothermal for an ideal gas. The derivations are on the Derivations page.)</p>
+<p><strong>Units tip.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> in kPa and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> in m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> in kJ. 1 bar = 100 kPa.</p>
+<p><strong>Reading a sign.</strong> Compression (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">V_2 &lt; V_1</annotation></semantics></math></span>) gives negative work; expansion gives positive work.</p>
+</div><div class="sub"><h3 id="pdvex">Worked example: polytropic compression (slides p130-131)</h3>
+<p>A gas is compressed quasi-statically from 80 kPa, 0.1 m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> to 0.4 MPa, 0.03 m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>V</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">pV^n</annotation></semantics></math></span> = constant. Find the work.</p>
+<ol>
+<li>Take logs of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mi>n</mi></msubsup><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">p_1V_1^n = p_2V_2^n</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>400</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo stretchy="false">)</mo></mrow><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.1</mn><mi mathvariant="normal">/</mi><mn>0.03</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= \dfrac{\ln(400/80)}{\ln(0.1/0.03)} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1.337</mn></mrow><annotation encoding="application/x-tex">= 1.337</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= \dfrac{p_1V_1 - p_2V_2}{n-1} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>80</mn><mo>×</mo><mn>0.1</mn><mo>−</mo><mn>400</mn><mo>×</mo><mn>0.03</mn></mrow><mn>0.337</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= \dfrac{80\times0.1 - 400\times0.03}{0.337}</annotation></semantics></math></span>.</li>
+</ol>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>11.88</mn></mrow><annotation encoding="application/x-tex">W_{1-2} = -11.88</annotation></semantics></math></span> kJ (negative: work is done on the gas).</p></div></div></div>
+
+</div></section><section class="sec"><h2 id="otherwork">15. Other forms of work (slides p112-113, p156-158)</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Form</th>
+<th>Expression</th>
+<th>Symbols</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Form">Shaft work</td><td data-l="Expression"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>T</mi><mtext> </mtext><mi>θ</mi></mrow><annotation encoding="application/x-tex">W = T\,\theta</annotation></semantics></math></span>; for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> turns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">W = 2\pi nT</annotation></semantics></math></span>; power <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>π</mi><mi>N</mi><mi>T</mi></mrow><mn>60</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dot W = \dfrac{2\pi NT}{60}</annotation></semantics></math></span></td><td data-l="Symbols"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> torque, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> rpm</td></tr>
+<tr><td data-l="Form">Electric work</td><td data-l="Expression">rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">\dot W = VI</annotation></semantics></math></span>; in time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>V</mi><mi>I</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">W = VIt</annotation></semantics></math></span></td><td data-l="Symbols"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> voltage, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span> current</td></tr>
+<tr><td data-l="Form">Surface tension work</td><td data-l="Expression"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>σ</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">W = \sigma A</annotation></semantics></math></span></td><td data-l="Symbols"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span> surface tension, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> area</td></tr>
+<tr><td data-l="Form">Stretching a wire</td><td data-l="Expression"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>A</mi><mi>E</mi><mi>L</mi></mrow><mn>2</mn></mfrac></mstyle><mrow><mo fence="true">(</mo><msubsup><mi>ε</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>ε</mi><mn>1</mn><mn>2</mn></msubsup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= -\dfrac{AEL}{2}\left(\varepsilon_2^2 - \varepsilon_1^2\right)</annotation></semantics></math></span></td><td data-l="Symbols"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> area, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> Young's modulus, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> length, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> strain</td></tr>
+<tr><td data-l="Form">Flow work</td><td data-l="Expression"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">W = pV</annotation></semantics></math></span> (per kg: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">pv</annotation></semantics></math></span>)</td><td data-l="Symbols">work to push fluid across a boundary</td></tr>
+<tr><td data-l="Form">Linear spring</td><td data-l="Expression"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">F = kx</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mo>∫</mo><mi>k</mi><mi>x</mi><mtext> </mtext><mi>d</mi><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">= \displaystyle\int kx\,dx </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><mrow><mo fence="true">(</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= \tfrac12 k\left(x_2^2 - x_1^2\right)</annotation></semantics></math></span></td><td data-l="Symbols"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> in N/m</td></tr>
+</tbody>
+</table></div>
+<p><strong>Why the wire work is negative:</strong> work must be done <strong>on</strong> the wire to stretch it.</p>
+<p><strong>Spring example (slide p157).</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">k = 500</annotation></semantics></math></span> N/m stretched 100 mm: force <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">= 50</annotation></semantics></math></span> N, work input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>500</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \tfrac12(500)(0.1)^2 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">= 2.5</annotation></semantics></math></span> J.</p>
+<div class="sub"><h3 id="free">Free (unrestrained) expansion</h3>
+<p>A gas on one side of a partition in an insulated chamber, vacuum on the other. Remove the partition.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="30" y="40" width="190" height="100" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><path d="M125 40 L125 140" fill="none" stroke="currentColor" stroke-width="4"/><text x="77" y="95" text-anchor="middle">gas</text><text x="172" y="95" text-anchor="middle">vacuum</text><text x="125" y="165" text-anchor="middle">before</text><text x="250" y="95" text-anchor="middle">→</text><rect x="280" y="40" width="190" height="100" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="375" y="95" text-anchor="middle">gas fills all</text><text x="375" y="165" text-anchor="middle">after: W = 0</text><text x="250" y="24" text-anchor="middle">insulated, rigid chamber</text></svg><figcaption>Free expansion: the volume grows but nothing resists, so no work is done.</figcaption></figure>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W_{1-2} = 0</annotation></semantics></math></span> even though the volume changes, because there is no restraint. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\int p\,dV</annotation></semantics></math></span> applies only to a quasi-static process.</p></div></div></div>
+
+<p><strong>Common mistake:</strong> using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">p\,dV</annotation></semantics></math></span> for any change of volume. Check first that the process is quasi-static and resisted.</p>
+</div></section><section class="sec"><h2 id="heat">16. Heat (slides p114-121)</h2>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>Heat is energy in transition across a boundary because of a temperature difference.</strong></p></div></div></div>
+
+<p>Drop a hot copper block into cold water: energy moves from the block to the water while their temperatures differ. When they become equal, there is no more heat transfer.</p>
+<ul>
+<li>A system <strong>does not possess heat</strong>; it possesses energy.</li>
+<li>Heat is <strong>transient</strong>: it is observed only at the boundary and only while it flows.</li>
+<li>Heat is a <strong>path function</strong>, written <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2}</annotation></semantics></math></span>.</li>
+</ul>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th>Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat <strong>added</strong> to the system</td>
+<td>positive</td>
+</tr>
+<tr>
+<td>Heat <strong>removed</strong> from the system</td>
+<td>negative</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sub"><h3 id="walls">Walls</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Wall</th>
+<th>Lets heat through?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Wall">Diathermal</td><td data-l="Lets heat through?">yes</td><td data-l="Example">walls of an engine block</td></tr>
+<tr><td data-l="Wall">Adiabatic</td><td data-l="Lets heat through?">no (perfect insulation)</td><td data-l="Example">ideal insulation</td></tr>
+</tbody>
+</table></div>
+</div><div class="sub"><h3 id="heatwork">Heat and work compared</h3>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Heat</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Possessed by a system?</td><td data-l="Heat">no</td><td data-l="Work">no</td></tr>
+<tr><td data-l="">When seen</td><td data-l="Heat">only while transferring</td><td data-l="Work">only while transferring</td></tr>
+<tr><td data-l="">Where seen</td><td data-l="Heat">at the boundary</td><td data-l="Work">at the boundary</td></tr>
+<tr><td data-l="">Kind</td><td data-l="Heat">path function, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\delta Q</annotation></semantics></math></span></td><td data-l="Work">path function, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\delta W</annotation></semantics></math></span></td></tr>
+<tr><td data-l="">Positive when</td><td data-l="Heat">added <strong>to</strong> the system</td><td data-l="Work">done <strong>by</strong> the system</td></tr>
+<tr><td data-l="">Cause</td><td data-l="Heat">temperature difference</td><td data-l="Work">effect reducible to raising a weight</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 185" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="30" y="60" width="140" height="60" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="100" y="95" text-anchor="middle">gas</text><circle cx="46" cy="50" r="4"/><circle cx="64" cy="50" r="4"/><circle cx="82" cy="50" r="4"/><circle cx="100" cy="50" r="4"/><circle cx="118" cy="50" r="4"/><circle cx="136" cy="50" r="4"/><circle cx="154" cy="50" r="4"/><circle cx="46" cy="130" r="4"/><circle cx="64" cy="130" r="4"/><circle cx="82" cy="130" r="4"/><circle cx="100" cy="130" r="4"/><circle cx="118" cy="130" r="4"/><circle cx="136" cy="130" r="4"/><circle cx="154" cy="130" r="4"/><rect x="38" y="66" width="124" height="48" fill="none" opacity="1" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><rect x="190" y="110" width="60" height="36" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="220" y="133" text-anchor="middle">battery</text><path d="M170 75 L205 75 L205 110" fill="none" stroke="currentColor" stroke-width="2"/><path d="M170 100 L190 100 L190 110" fill="none" stroke="currentColor" stroke-width="2"/><text x="130" y="170" text-anchor="middle">(a) boundary around gas: heat</text><rect x="310" y="60" width="140" height="60" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="380" y="95" text-anchor="middle">gas</text><circle cx="326" cy="50" r="4"/><circle cx="344" cy="50" r="4"/><circle cx="362" cy="50" r="4"/><circle cx="380" cy="50" r="4"/><circle cx="398" cy="50" r="4"/><circle cx="416" cy="50" r="4"/><circle cx="434" cy="50" r="4"/><circle cx="326" cy="130" r="4"/><circle cx="344" cy="130" r="4"/><circle cx="362" cy="130" r="4"/><circle cx="380" cy="130" r="4"/><circle cx="398" cy="130" r="4"/><circle cx="416" cy="130" r="4"/><circle cx="434" cy="130" r="4"/><rect x="296" y="32" width="168" height="112" fill="none" opacity="1" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><rect x="480" y="110" width="60" height="36" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="510" y="133" text-anchor="middle">battery</text><path d="M450 75 L495 75 L495 110" fill="none" stroke="currentColor" stroke-width="2"/><path d="M450 100 L480 100 L480 110" fill="none" stroke="currentColor" stroke-width="2"/><text x="420" y="170" text-anchor="middle">(b) coil inside: work</text></svg><figcaption>The same resistance coil: with the coil outside the boundary the transfer is heat; with it inside, the transfer is work.</figcaption></figure>
+<p><strong>Why this matters.</strong> Changing where you draw the boundary can turn heat into work. Always state the system first.</p>
+</div></section><section class="sec"><h2 id="gaslaws">17. Ideal gas and Avogadro's law (slides p160-169)</h2>
+<p><strong>Avogadro's law.</strong> Equal volumes of gases at the same temperature and pressure contain the same number of molecules, whatever the gas. So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∝</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">V \propto n</annotation></semantics></math></span> at constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. One mole of any gas occupies 22.4 litres (at standard conditions) and contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>=</mo><mn>6.022</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>23</mn></msup></mrow><annotation encoding="application/x-tex">N_A = 6.022\times10^{23}</annotation></semantics></math></span> molecules.</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boyle</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∝</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">V \propto 1/p</annotation></semantics></math></span> at constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Charles</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∝</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">V \propto T</annotation></semantics></math></span> at constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Avogadro</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∝</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">V \propto n</annotation></semantics></math></span> at constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Combine the three: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∝</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>n</mi><mi>T</mi></mrow><mi>p</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">V \propto \dfrac{nT}{p}</annotation></semantics></math></span>.</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>p</mi><mi>V</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>n</mi><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>T</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>8.314</mn><mtext> kJ/(kmol K)</mtext><mo>=</mo><mn>0.0821</mn><mtext> atm L/(mol K)</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}pV &amp;= n\bar R T  \\  \bar R &amp;= 8.314\ \text{kJ/(kmol K)} = 0.0821\ \text{atm L/(mol K)}\end{aligned}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>p</mi><mi>V</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>n</mi><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>T</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>8.314</mn><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>kJ/(kmol K)</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.0821</mn><mtext> </mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>atm L/(mol K)</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}pV &amp;= n\bar R T  \\  \bar R &amp;= 8.314\  \\  \text{kJ/(kmol K)} &amp;= 0.0821\  \\  &amp;\text{atm L/(mol K)}\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>m</mi><mi mathvariant="normal">/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">n = m/M</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> = molar mass):</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mo>=</mo><mfrac><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>M</mi></mfrac></mrow><annotation encoding="application/x-tex">pV = mRT, \qquad R = \frac{\bar R}{M}</annotation></semantics></math></span></p></div></div></div>
+
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Form</th>
+<th>Equation</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Form">Molar</td><td data-l="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>T</mi></mrow><annotation encoding="application/x-tex">pV = n\bar RT</annotation></semantics></math></span></td><td data-l="Use when">moles are given</td></tr>
+<tr><td data-l="Form">Mass</td><td data-l="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV = mRT</annotation></semantics></math></span></td><td data-l="Use when">mass is given</td></tr>
+<tr><td data-l="Form">Per kg</td><td data-l="Equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>v</mi><mo>=</mo><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pv = RT</annotation></semantics></math></span></td><td data-l="Use when">specific volume is wanted</td></tr>
+</tbody>
+</table></div>
+<p><strong>Equation of state:</strong> the functional relation among pressure, specific volume and temperature.</p>
+<p><strong>Class problems (slide p169).</strong></p>
+<ol>
+<li>Moles in 50 mg of O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0.050</mn><mi mathvariant="normal">/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">= 0.050/32 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1.56</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 1.56\times10^{-3}</annotation></semantics></math></span> mol.</li>
+<li>9.2 kg of helium (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">M = 4</annotation></semantics></math></span>) at 41 C and 1.7 atm: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2300</mn></mrow><annotation encoding="application/x-tex">n = 2300</annotation></semantics></math></span> mol; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2300</mn><mo>×</mo><mn>0.0821</mn><mo>×</mo><mn>314</mn></mrow><mn>1.7</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= \dfrac{2300\times0.0821\times314}{1.7} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>3.49</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">= 3.49\times10^{4}</annotation></semantics></math></span> L <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>34.9</mn></mrow><annotation encoding="application/x-tex">= 34.9</annotation></semantics></math></span> m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>.</li>
+</ol>
+<p><strong>Common mistakes:</strong> using Celsius for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>; mixing the value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> with the wrong units.</p>
+</section><section class="sec"><h2 id="firstlaw">18. First law for a cycle (slides p171-182)</h2>
+<p>The first law is <strong>conservation of energy</strong> written for heat and work.</p>
+<div class="sub"><h3 id="joule">Joule's experiment</h3>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="120" y="60" width="170" height="140" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="205" y="225" text-anchor="middle">insulated tank of fluid</text><path d="M205 30 L205 160" fill="none" stroke="currentColor" stroke-width="2"/><path d="M165 120 L245 120 M165 160 L245 160" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="205" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M219 30 L360 30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="360" cy="44" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M374 44 L374 130" fill="none" stroke="currentColor" stroke-width="2"/><rect x="356" y="130" width="36" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="374" y="190" text-anchor="middle">weight falls h</text><text x="60" y="110" text-anchor="middle">T rises</text></svg><figcaption>Falling weights turn a paddle wheel in an insulated tank; the temperature rise measures the heat equivalent.</figcaption></figure>
+<ol>
+<li>A falling weight does work <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>m</mi><mi>w</mi></msub><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">W = m_w g h</annotation></semantics></math></span> on a paddle wheel stirring a fluid.</li>
+<li>The temperature rises by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math></span>.</li>
+<li>The heat that must then be removed to restore the first temperature is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><mi>c</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q = mc\,\Delta T</annotation></semantics></math></span>. The system has completed a <strong>cycle</strong>.</li>
+<li>For every height of fall, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> is proportional to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>.</li>
+</ol>
+</div><div class="sub"><h3 id="statement">Statement</h3>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>When a system undergoes a cyclic process, the cyclic integral of the heat transfers is proportional to the cyclic integral of the work transfers.</strong> In SI units both are in joules, so
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∮</mo><mi>δ</mi><mi>Q</mi><mo>=</mo><mo>∮</mo><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\oint \delta Q = \oint \delta W</annotation></semantics></math></span></p></div></div></div>
+
+<p>With separate units, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∮</mo><mi>δ</mi><mi>W</mi><mo>=</mo><mi>J</mi><mo>∮</mo><mi>δ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\oint\delta W = J\oint\delta Q</annotation></semantics></math></span> where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span> is Joule's constant (about 427 kgf m per kcal).</p>
+<p><strong>Balance picture.</strong> If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Q_1, Q_3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>W</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">W_2, W_3</annotation></semantics></math></span> enter while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_1</annotation></semantics></math></span> leave, energy in = energy out gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>−</mo><msub><mi>W</mi><mn>2</mn></msub><mo>−</mo><msub><mi>W</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">W_1 - W_2 - W_3 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">= Q_1 - Q_2 + Q_3</annotation></semantics></math></span>, which is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>W</mi><mo>=</mo><mo>∑</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\sum W = \sum Q</annotation></semantics></math></span> with signs.</p>
+</div></section><section class="sec"><h2 id="property-e">19. Energy is a property (slides p183-188)</h2>
+<p>Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∮</mo><mo stretchy="false">(</mo><mi>δ</mi><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\oint(\delta Q - \delta W) = 0</annotation></semantics></math></span>, the quantity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\delta Q - \delta W</annotation></semantics></math></span> is the change of a <strong>property</strong>. It is called the <strong>energy</strong> (stored energy) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span>:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>W</mi><mo>=</mo><mi>d</mi><mi>E</mi><mspace width="2em"/><mo>⇒</mo><mspace width="2em"/><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>E</mi><mn>2</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\delta Q - \delta W = dE \qquad\Rightarrow\qquad Q_{1-2} = (E_2 - E_1) + W_{1-2}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>δ</mi><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>W</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>d</mi><mi>E</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⇒</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>E</mi><mn>2</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\delta Q - \delta W &amp;= dE  \\  &amp;\Rightarrow  \\  Q_{1-2} &amp;= (E_2 - E_1) + W_{1-2}\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p>This is the first law for a closed system undergoing a <strong>process</strong>. (Proof with two cycles on the Derivations page.)</p>
+</section><section class="sec"><h2 id="forms">20. What stored energy is made of (slides p190-198)</h2>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>K</mi><mi>E</mi><mo>+</mo><mi>P</mi><mi>E</mi><mo>+</mo><mtext>other forms (magnetic, electrical, surface, distortion)</mtext></mrow><annotation encoding="application/x-tex">E = U + KE + PE + \text{other forms (magnetic, electrical, surface, distortion)}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>U</mi><mo>+</mo><mi>K</mi><mi>E</mi><mo>+</mo><mi>P</mi><mi>E</mi><mo>+</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>other forms (magnetic,</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>electrical, surface,</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>distortion)</mtext></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}E &amp;= U + KE + PE +  \\  &amp;\text{other forms (magnetic,}  \\  &amp;\text{electrical, surface,}  \\  &amp;\text{distortion)}\end{aligned}</annotation></semantics></math></span></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><mi>m</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mo stretchy="false">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta E = \Delta U + mg\,\Delta z + \tfrac12 m\,\Delta(V^2)</annotation></semantics></math></span></p>
+<p><strong>Internal energy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span></strong> is the energy inside the system: vibration, translation and rotation of molecules, molecular potential energy, nuclear binding energy. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> is extensive; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">u = U/m</annotation></semantics></math></span> is intensive.</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>First law</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General closed system</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>K</mi><mi>E</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>P</mi><mi>E</mi><mo>+</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= \Delta U + \Delta KE + \Delta PE + W_{1-2}</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td><strong>Stationary</strong> closed system</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>U</mi><mn>2</mn></msub><mo>−</mo><msub><mi>U</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= (U_2 - U_1) + W_{1-2}</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Small change, stationary</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi><mo>=</mo><mi>d</mi><mi>U</mi><mo>+</mo><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\delta Q = dU + \delta W</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>Q</mi><mo>=</mo><mo>∑</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\sum Q = \sum W</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum \Delta E = 0</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="enthalpy">21. Flow energy, enthalpy and specific heats (slides p199-205)</h2>
+<p><strong>Flow energy</strong> is the energy a fluid has because of its pressure: pushing volume <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> across a boundary against pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>A</mi><mo>×</mo><mi>L</mi><mo>=</mo><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">pA\times L = pV</annotation></semantics></math></span>. Per kg: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">pv</annotation></semantics></math></span>.</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>p</mi><mi>v</mi><mspace width="2em"/><mi>H</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">h = u + pv \qquad H = U + pV</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>u</mi><mo>+</mo><mi>p</mi><mi>v</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>U</mi><mo>+</mo><mi>p</mi><mi>V</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}h &amp;= u + pv  \\  H &amp;= U + pV\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> is the <strong>specific enthalpy</strong>: a convenient combination, and itself a property.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Specific heat</th>
+<th>Definition</th>
+<th>From the first law</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Specific heat"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">c_v</annotation></semantics></math></span> (constant volume)</td><td data-l="Definition"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>v</mi></msub><mo>=</mo><msub><mrow><mo fence="true">(</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>T</mi></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">c_v = \left(\dfrac{\partial u}{\partial T}\right)_v</annotation></semantics></math></span></td><td data-l="From the first law"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi><mo>=</mo><mi>d</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\delta Q = dU</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><msub><mi>c</mi><mi>v</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q = mc_v\,dT</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Specific heat"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">c_p</annotation></semantics></math></span> (constant pressure)</td><td data-l="Definition"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><mo>=</mo><msub><mrow><mo fence="true">(</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>T</mi></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">c_p = \left(\dfrac{\partial h}{\partial T}\right)_p</annotation></semantics></math></span></td><td data-l="From the first law"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi><mo>=</mo><mi>d</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">\delta Q = dH</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><msub><mi>c</mi><mi>p</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q = mc_p\,dT</annotation></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p><strong>Ideal gas.</strong> Joule showed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u = f(T)</annotation></semantics></math></span> only. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">c_v</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">c_p</annotation></semantics></math></span> also depend only on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>:</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><msub><mi>c</mi><mi>v</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi><mspace width="2em"/><mi>d</mi><mi>h</mi><mo>=</mo><msub><mi>c</mi><mi>p</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">du = c_v\,dT \qquad dh = c_p\,dT</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>d</mi><mi>u</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>c</mi><mi>v</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>d</mi><mi>h</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>c</mi><mi>p</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}du &amp;= c_v\,dT  \\  dh &amp;= c_p\,dT\end{aligned}</annotation></semantics></math></span></span></p>
+<p>Unit of specific heat: J/(kg K). <strong>Heat capacity</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>m</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">C = mc</annotation></semantics></math></span> has unit J/K.</p>
+</section><section class="sec"><h2 id="pmm1">22. Isolated system and PMM1 (slides p206-207)</h2>
+<p>Isolated: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W = 0</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dE = 0</annotation></semantics></math></span>. <strong>The energy of an isolated system is constant.</strong></p>
+<div class="box"><div class="frow"><div class="flab">Perpetual motion machine of the first kind (PMM1)</div><div class="fml"><p>a machine that creates or destroys energy, for example gives work with no heat supplied and no fall in its own energy. The first law says it is impossible.</p></div></div></div>
+
+</section><section class="sec"><h2 id="cycleex">23. Worked cycle example (slides p240-245)</h2>
+<p>Gas starts at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_1 = 1</annotation></semantics></math></span> bar, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">V_1 = 1.5</annotation></semantics></math></span> m<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">U_1 = 512</annotation></semantics></math></span> kJ. 1-2: compression with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">pV</annotation></semantics></math></span> = constant to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p_2 = 2</annotation></semantics></math></span> bar, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mn>690</mn></mrow><annotation encoding="application/x-tex">U_2 = 690</annotation></semantics></math></span> kJ. 2-3: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">Q = -150</annotation></semantics></math></span> kJ. 3-1: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mo>+</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">W = +50</annotation></semantics></math></span> kJ. Find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{3-1}</annotation></semantics></math></span>.</p>
+<ol>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{1-2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mi>ln</mi><mo rspace="0.17em">⁡</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>2</mn></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">= p_1V_1\ln\dfrac{p_1}{p_2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><mn>1.5</mn><mo>×</mo><mi>ln</mi><mo rspace="0.17em">⁡</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= 100\times1.5\times\ln\tfrac12 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>103.97</mn></mrow><annotation encoding="application/x-tex">= -103.97</annotation></semantics></math></span> kJ.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>U</mi><mn>2</mn></msub><mo>−</mo><msub><mi>U</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= W_{1-2} + (U_2 - U_1) </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>103.97</mn><mo>+</mo><mn>178</mn></mrow><annotation encoding="application/x-tex">= -103.97 + 178 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>74.03</mn></mrow><annotation encoding="application/x-tex">= 74.03</annotation></semantics></math></span> kJ.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo>−</mo><mn>3</mn></mrow></msub><mo>=</mo><msub><mi>U</mi><mn>3</mn></msub><mo>−</mo><msub><mi>U</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_{2-3} = U_3 - U_2</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>3</mn></msub><mo>=</mo><mn>690</mn><mo>−</mo><mn>150</mn><mo>=</mo><mn>540</mn></mrow><annotation encoding="application/x-tex">U_3 = 690 - 150 = 540</annotation></semantics></math></span> kJ.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{3-1} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>W</mi><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>U</mi><mn>1</mn></msub><mo>−</mo><msub><mi>U</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= W_{3-1} + (U_1 - U_3) </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>50</mn><mo>−</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">= 50 - 28 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">= 22</annotation></semantics></math></span> kJ.</li>
+<li>Check: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\sum Q </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>74.03</mn><mo>−</mo><mn>150</mn><mo>+</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">= 74.03 - 150 + 22 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>53.97</mn></mrow><annotation encoding="application/x-tex">= -53.97</annotation></semantics></math></span> kJ and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\sum W </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>103.97</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">= -103.97 + 0 + 50 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>−</mo><mn>53.97</mn></mrow><annotation encoding="application/x-tex">= -53.97</annotation></semantics></math></span> kJ ✓.</li>
+</ol>
+</section><section class="sec"><h2 id="recap2">Recap of topics 11-23</h2>
+<div class="box"><div class="frow wide"><div class="fml"><ul>
+<li>One fixed point: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>273.16</mn><mtext> </mtext><mi>X</mi><mi mathvariant="normal">/</mi><msub><mi>X</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T = 273.16\,X/X_{tp}</annotation></semantics></math></span>; the ideal gas scale takes the limit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mi>p</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_{tp}\to0</annotation></semantics></math></span>.</li>
+<li>Properties are point functions; heat and work are path functions.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mo>∫</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">W = \int p\,dV</annotation></semantics></math></span> only for a quasi-static process; free expansion does no work.</li>
+<li>Heat: transfer due to temperature difference. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> in is positive, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> out is positive.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>T</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV = n\bar RT = mRT</annotation></semantics></math></span>.</li>
+<li>Cycle: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∮</mo><mi>δ</mi><mi>Q</mi><mo>=</mo><mo>∮</mo><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\oint\delta Q = \oint\delta W</annotation></semantics></math></span>. Process: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">Q = \Delta E + W</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>p</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">h = u + pv</annotation></semantics></math></span>; ideal gas <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><msub><mi>c</mi><mi>v</mi></msub><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">du = c_v dT</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>h</mi><mo>=</mo><msub><mi>c</mi><mi>p</mi></msub><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dh = c_p dT</annotation></semantics></math></span>.</li>
+</ul></div></div></div>
+
+<p><em>Slips in the slides (use the correct form):</em> p179 writes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>418.68</mn></mrow><annotation encoding="application/x-tex">J = 418.68</annotation></semantics></math></span> kJ/kcal (the mechanical equivalent on p176 is 4.1868 J/cal, that is 4.1868 kJ/kcal); p203 says "for a constant volume process" where constant pressure is meant; p230 prints the factor of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">V^2</annotation></semantics></math></span> term as 800 although the integral of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>800</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">800V</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>400</mn><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">400V^2</annotation></semantics></math></span> (the final value, 600 kJ, is right).</p>
+</section><section class="sec"><h2 id="n-tips">24. Which method to use, and exam tips</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>You are asked for</th>
+<th>Use</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="You are asked for">Temperature from an instrument reading</td><td data-l="Use">scale law through the calibration points</td><td data-l="Condition">linear, logarithmic or single fixed point</td></tr>
+<tr><td data-l="You are asked for">Work from a p-V relation</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\int p\,dV</annotation></semantics></math></span></td><td data-l="Condition">process quasi-static</td></tr>
+<tr><td data-l="You are asked for">Work in a sudden expansion into vacuum</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W=0</annotation></semantics></math></span></td><td data-l="Condition">nothing resists</td></tr>
+<tr><td data-l="You are asked for">Heat for cooling or freezing</td><td data-l="Use">sensible + latent parts</td><td data-l="Condition">split at the freezing point</td></tr>
+<tr><td data-l="You are asked for">Amount, pressure or volume of a gas</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=n\bar RT</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>m</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=mRT</annotation></semantics></math></span></td><td data-l="Condition">temperature in kelvin</td></tr>
+<tr><td data-l="You are asked for">Heat, work or energy change over a cycle</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>Q</mi><mo>=</mo><mo>∑</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\sum Q=\sum W</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum\Delta E=0</annotation></semantics></math></span></td><td data-l="Condition">closed system</td></tr>
+<tr><td data-l="You are asked for">Heat or work for one process</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">Q=\Delta U+W</annotation></semantics></math></span></td><td data-l="Condition">stationary system</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>State the <strong>system</strong> before writing any equation.</li>
+<li>Fix <strong>signs</strong> first: heat in positive, work out positive.</li>
+<li>A property takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> and an end-minus-start difference; heat and work take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span> and are never <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub><mo>−</mo><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_2-W_1</annotation></semantics></math></span>.</li>
+<li>Kelvin in gas laws and ratios; a temperature <strong>difference</strong> has no 273.</li>
+<li>Show Given, To find, Formula, Solution, and box the answer with units.</li>
+</ul></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

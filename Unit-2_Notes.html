@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 2: First Law for Open Systems and Second Law - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:1em 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:.85em;opacity:.8}
+:root{--u:#2b7cb5}:root{--u:#2b7cb5}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#balance">1. The balance idea and the control volume (slides p4-5)</a><a class="i2" href="#mass">2. Mass balance (slides p6-8)</a><a class="i2" href="#energy-cv">3. Energy of flowing mass and of the control volume (slides p9-18)</a><a class="i2" href="#steady">4. Steady flow (slides p24-29)</a><a class="i2" href="#sfee">5. Steady flow energy equation (slides p30-32)</a><a class="i2" href="#devices">6. SFEE applied to devices (slides p33-38)</a><a class="i2" href="#unsteady">7. Unsteady flow (slides p82-90)</a><a class="i2" href="#limits">8. Limitations of the first law (slides p106-116)</a><a class="i2" href="#defs">9. Definitions (slides p117-127)</a><a class="i2" href="#cop">10. Efficiency and COP (slides p128-132)</a><a class="i2" href="#statements">11. Statements of the second law (slides p135-138)</a><a class="i2" href="#equiv">12. The two statements are equivalent (slides p139-145)</a><a class="i2" href="#irrev">13. Reversibility and its enemies (slides p149-171)</a><a class="i3" href="#internal">Internally and externally reversible</a><a class="i2" href="#corollaries">14. Corollaries: the limit on efficiency (slides p173-201)</a><a class="i2" href="#absolute">15. Absolute thermodynamic temperature scale (slides p205-229)</a><a class="i2" href="#carnot">16. The Carnot cycle (slides p233-244)</a><a class="i2" href="#recap">Recap</a><a class="i2" href="#n-tips">17. Which method to use, and exam tips</a></div></details></div><div class="row2"><a href="Unit-2_Notes.html" class="on">Notes</a><a href="Unit-2_Formulas-and-Methods.html"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></a><a href="Unit-2_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><span class="off">PYQs</span><a href="Unit-2_Derivations.html">Derivations</a><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#balance">1. The balance idea and the control volume (slides p4-5)</a><a class="i2" href="#mass">2. Mass balance (slides p6-8)</a><a class="i2" href="#energy-cv">3. Energy of flowing mass and of the control volume (slides p9-18)</a><a class="i2" href="#steady">4. Steady flow (slides p24-29)</a><a class="i2" href="#sfee">5. Steady flow energy equation (slides p30-32)</a><a class="i2" href="#devices">6. SFEE applied to devices (slides p33-38)</a><a class="i2" href="#unsteady">7. Unsteady flow (slides p82-90)</a><a class="i2" href="#limits">8. Limitations of the first law (slides p106-116)</a><a class="i2" href="#defs">9. Definitions (slides p117-127)</a><a class="i2" href="#cop">10. Efficiency and COP (slides p128-132)</a><a class="i2" href="#statements">11. Statements of the second law (slides p135-138)</a><a class="i2" href="#equiv">12. The two statements are equivalent (slides p139-145)</a><a class="i2" href="#irrev">13. Reversibility and its enemies (slides p149-171)</a><a class="i3" href="#internal">Internally and externally reversible</a><a class="i2" href="#corollaries">14. Corollaries: the limit on efficiency (slides p173-201)</a><a class="i2" href="#absolute">15. Absolute thermodynamic temperature scale (slides p205-229)</a><a class="i2" href="#carnot">16. The Carnot cycle (slides p233-244)</a><a class="i2" href="#recap">Recap</a><a class="i2" href="#n-tips">17. Which method to use, and exam tips</a></aside><main><h1>Unit 2: First Law for Open Systems and Second Law - Notes</h1><p>Engineering Thermodynamics and its Applications (UE25ME251A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#balance">1. The balance idea and the control volume (slides p4-5)</a><a href="#mass">2. Mass balance (slides p6-8)</a><a href="#energy-cv">3. Energy of flowing mass and of the control volume (slides p9-18)</a><a href="#steady">4. Steady flow (slides p24-29)</a><a href="#sfee">5. Steady flow energy equation (slides p30-32)</a><a href="#devices">6. SFEE applied to devices (slides p33-38)</a><a href="#unsteady">7. Unsteady flow (slides p82-90)</a><a href="#limits">8. Limitations of the first law (slides p106-116)</a><a href="#defs">9. Definitions (slides p117-127)</a><a href="#cop">10. Efficiency and COP (slides p128-132)</a><a href="#statements">11. Statements of the second law (slides p135-138)</a><a href="#equiv">12. The two statements are equivalent (slides p139-145)</a><a href="#irrev">13. Reversibility and its enemies (slides p149-171)</a><a href="#corollaries">14. Corollaries: the limit on efficiency (slides p173-201)</a><a href="#absolute">15. Absolute thermodynamic temperature scale (slides p205-229)</a><a href="#carnot">16. The Carnot cycle (slides p233-244)</a><a href="#recap">Recap</a><a href="#n-tips">17. Which method to use, and exam tips</a></div><p>Learning notes in the order of the Unit 2 course material; slide pages refer to <code>Unit-2_All-Slides.pdf</code>. Read a topic here first, then use the <a href="Unit-2_Formulas-and-Methods.html">formula sheet</a>, the <a href="Unit-2_Derivations.html">derivations</a> and the <a href="Unit-2_Question-Bank-Solved.html">question bank</a>. Worked examples are taken from the course material.</p>
+<section class="sec"><h2 id="n-map">0. The unit in one view</h2>
+<p>Unit 2 first moves the first law to <strong>open systems</strong> (mass crosses the boundary), then states the <strong>second law</strong>, which says which processes can happen and how good an engine can ever be.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Block</th>
+<th>Topics</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Block">Control volume</td><td data-l="Topics"><a href="#balance">1-3</a></td><td data-l="Question it answers">How do we count mass and energy when fluid flows through?</td></tr>
+<tr><td data-l="Block">Steady flow</td><td data-l="Topics"><a href="#steady">4-6</a></td><td data-l="Question it answers">What does a turbine, nozzle or boiler deliver?</td></tr>
+<tr><td data-l="Block">Unsteady flow</td><td data-l="Topics"><a href="#unsteady">7</a></td><td data-l="Question it answers">What happens while a tank fills or empties?</td></tr>
+<tr><td data-l="Block">Second law</td><td data-l="Topics"><a href="#limits">8-13</a></td><td data-l="Question it answers">Which way do processes go, and why are real ones irreversible?</td></tr>
+<tr><td data-l="Block">Limits</td><td data-l="Topics"><a href="#corollaries">14-16</a></td><td data-l="Question it answers">What is the best possible efficiency or COP?</td></tr>
+</tbody>
+</table></div>
+<div class="box"><div class="frow"><div class="flab">Three equations carry the unit</div><div class="fml"></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mo fence="true">[</mo><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>+</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>+</mo><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>z</mi><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\dot Q-\dot W=\dot m\left[\Delta h+\dfrac{\Delta V^2}{2}+g\,\Delta z\right]</annotation></semantics></math></span></p></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mi>W</mi><msub><mi>Q</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\eta=\dfrac{W}{Q_1}</annotation></semantics></math></span></p></div></div><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>η</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\eta_{max}=1-\dfrac{T_2}{T_1}</annotation></semantics></math></span></p></div></div></div>
+
+</section><section class="sec"><h2 id="balance">1. The balance idea and the control volume (slides p4-5)</h2>
+<p>For any quantity X in a system over a time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span>:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p>entered <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo></mrow><annotation encoding="application/x-tex">-</annotation></semantics></math></span> left <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo></mrow><annotation encoding="application/x-tex">+</annotation></semantics></math></span> created <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo></mrow><annotation encoding="application/x-tex">-</annotation></semantics></math></span> destroyed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span> change of X inside</p></div></div></div>
+
+<p>An <strong>open system</strong> or <strong>control volume (CV)</strong> is one whose boundary lets <strong>both mass and energy</strong> cross. A turbine, a pump, a boiler or a filling tank are studied this way.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="150" y="60" width="190" height="110" fill="none" opacity="1" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><text x="245" y="105" text-anchor="middle">control volume</text><text x="245" y="128" text-anchor="middle">m, E</text><path d="M60 90 L150 90" fill="none" stroke="currentColor" stroke-width="2"/><path d="M150 90 l-9 -5 M150 90 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="105.0" y="83" text-anchor="middle">mass in</text><path d="M340 140 L430 140" fill="none" stroke="currentColor" stroke-width="2"/><path d="M430 140 l-9 -5 M430 140 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="385.0" y="133" text-anchor="middle">mass out</text><path d="M340 80 L430 80" fill="none" stroke="currentColor" stroke-width="2"/><path d="M430 80 l-9 -5 M430 80 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="385.0" y="73" text-anchor="middle">W out</text><path d="M200 20 L200 60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M200 60 l-5 -9 M200 60 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="207" y="45.0" text-anchor="start">Q in</text><path d="M290 170 L290 215" fill="none" stroke="currentColor" stroke-width="2"/><path d="M290 215 l-5 -9 M290 215 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="297" y="197.5" text-anchor="start">Q out</text><path d="M60 225 L440 225" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/><text x="70" y="242" text-anchor="start">datum for z</text></svg><figcaption>A control volume with mass, heat and work crossing.</figcaption></figure>
+<p><strong>Everyday picture.</strong> Your bank balance: deposits minus withdrawals equals the change in balance. Mass and energy cannot be created or destroyed, so those two terms are zero.</p>
+</section><section class="sec"><h2 id="mass">2. Mass balance (slides p6-8)</h2>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">Δ</mi><msub><mi>m</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>and as a rate</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>m</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}m_{in} - m_{out} &amp;= \Delta m_{CV}  \\  &amp;\text{and as a rate}  \\  \dot m_{in} - \dot m_{out} &amp;= \frac{dm_{CV}}{dt}\end{aligned}</annotation></semantics></math></span></p>
+<p>For flow through an area <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> with velocity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> and density <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span>:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>V</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>V</mi></mrow><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">\dot m = \rho A V = \frac{AV}{v}</annotation></semantics></math></span></p></div></div></div>
+
+</section><section class="sec"><h2 id="energy-cv">3. Energy of flowing mass and of the control volume (slides p9-18)</h2>
+<p>Energy crosses the boundary in three ways: <strong>with the mass</strong>, as <strong>heat</strong> and as <strong>work</strong>.</p>
+<p>A unit mass entering or leaving carries internal energy, flow energy, kinetic energy and potential energy:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>p</mi><mi>v</mi><mo>+</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mi>g</mi><mi>z</mi><mo>=</mo><mi>h</mi><mo>+</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">e = u + pv + \frac{V^2}{2} + gz = h + \frac{V^2}{2} + gz</annotation></semantics></math></span></p>
+<p>The control volume itself, at any instant, holds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>U</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>V</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">E = U + \tfrac12mV^2 + mgz</annotation></semantics></math></span>.</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><msub><mrow><mo fence="true">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo fence="true">)</mo></mrow><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>−</mo><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mrow><mo fence="true">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo fence="true">)</mo></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \dot m_{in}\left(h + \tfrac{V^2}{2} + gz\right)_{in} - \sum \dot m_{out}\left(h + \tfrac{V^2}{2} + gz\right)_{out} + \dot Q - \dot W = \frac{dE_{CV}}{dt}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><msub><mo stretchy="false">)</mo><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>−</mo><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mi>g</mi><mi>z</mi><msub><mo stretchy="false">)</mo><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>E</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\sum \dot m_{in}(h + \tfrac{V^2}{2} + gz)_{in}  \\ &amp;\quad - \sum \dot m_{out}(h + \tfrac{V^2}{2}  \\ &amp;\quad + gz)_{out} + \dot Q - \dot W   \\  &amp;= \frac{dE_{CV}}{dt}\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot Q</annotation></semantics></math></span> is net heat <strong>in</strong> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot W</annotation></semantics></math></span> is net work <strong>out</strong> (shaft and other work; flow work is already inside <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>).</p>
+</section><section class="sec"><h2 id="steady">4. Steady flow (slides p24-29)</h2>
+<p><strong>Steady</strong> means no change with time <strong>at any point</strong>; values may still differ from point to point. Turbines, pumps, boilers, condensers and heat exchangers run this way for long periods.</p>
+<p>For a steady flow system:</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Consequence</th>
+<th>Equation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing accumulates</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>m</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta m_{CV} = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mi>C</mi><mi>V</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta E_{CV} = 0</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>mass</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum\dot m_{in} = \sum\dot m_{out}</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>energy</td>
+<td>energy in per second = energy out per second</td>
+</tr>
+</tbody>
+</table></div>
+<p>The instructor notes also assume constant rates of heat and work transfer.</p>
+</section><section class="sec"><h2 id="sfee">5. Steady flow energy equation (slides p30-32)</h2>
+<p>For one inlet and one outlet:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mo fence="true">[</mo><mo stretchy="false">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mfrac><mrow><msubsup><mi>V</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\dot Q - \dot W = \dot m\left[(h_2 - h_1) + \frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)\right]</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo stretchy="false">[</mo><mo stretchy="false">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mfrac><mrow><msubsup><mi>V</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\dot Q - \dot W &amp;= \dot m[(h_2 - h_1)   \\  &amp;\quad + \frac{V_2^2 - V_1^2}{2}   \\  &amp;\quad + g(z_2 - z_1)]\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Usual unit</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot Q</annotation></semantics></math></span></td><td data-l="Meaning">net heat transfer rate <strong>into</strong> the CV</td><td data-l="Usual unit">kW</td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot W</annotation></semantics></math></span></td><td data-l="Meaning">net shaft work rate <strong>out of</strong> the CV</td><td data-l="Usual unit">kW</td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot m</annotation></semantics></math></span></td><td data-l="Meaning">mass flow rate</td><td data-l="Usual unit">kg/s</td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span></td><td data-l="Meaning">specific enthalpy</td><td data-l="Usual unit">kJ/kg</td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span></td><td data-l="Meaning">velocity</td><td data-l="Usual unit">m/s</td></tr>
+<tr><td data-l="Symbol"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span></td><td data-l="Meaning">height above datum</td><td data-l="Usual unit">m</td></tr>
+</tbody>
+</table></div>
+<p><strong>Units trap (instructor notes).</strong> With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> in kJ/kg, multiply both <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V^2/2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">gz</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math></span>.</p>
+</section><section class="sec"><h2 id="devices">6. SFEE applied to devices (slides p33-38)</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Device</th>
+<th>What is negligible</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Device">Turbine</td><td data-l="What is negligible">often <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\Delta z</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">\Delta KE</annotation></semantics></math></span>, sometimes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span></td><td data-l="Result"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\dot W_{out} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo stretchy="false">[</mo><mo stretchy="false">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \dot m[(h_1 - h_2) </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>V</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">+ \dfrac{V_1^2 - V_2^2}{2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">+ g(z_1 - z_2)] </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">- \dot Q_{out}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Device">Compressor, pump</td><td data-l="What is negligible">as above</td><td data-l="Result"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\dot W_{in} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo stretchy="false">[</mo><mo stretchy="false">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \dot m[(h_2 - h_1) </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msubsup><mi>V</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">+ \dfrac{V_2^2 - V_1^2}{2} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">+ g(z_2 - z_1)] </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+ \dot Q_{out}</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Device">Nozzle (horizontal, adiabatic)</td><td data-l="What is negligible"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot Q = \dot W = \Delta z = 0</annotation></semantics></math></span></td><td data-l="Result"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">V_2 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msqrt><mrow><mn>2</mn><mo stretchy="false">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{2(h_1 - h_2) + V_1^2}</annotation></semantics></math></span>; with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_1 \approx 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mo stretchy="false">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">V_2 = \sqrt{2(h_1 - h_2)}</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> in J/kg)</td></tr>
+<tr><td data-l="Device">Boiler</td><td data-l="What is negligible"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot W = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">\Delta KE</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\Delta z</annotation></semantics></math></span></td><td data-l="Result"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot Q_{in} = \dot m(h_2 - h_1)</annotation></semantics></math></span></td></tr>
+<tr><td data-l="Device">Condenser, heat exchanger</td><td data-l="What is negligible"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot W = 0</annotation></semantics></math></span>; adiabatic outer shell</td><td data-l="Result">heat lost by hot stream = heat gained by cold stream</td></tr>
+<tr><td data-l="Device">Mixing chamber, water heater</td><td data-l="What is negligible"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot Q = \dot W = 0</annotation></semantics></math></span></td><td data-l="Result"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>i</mi><mi>n</mi></mrow></msub><msub><mi>h</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum\dot m_{in}h_{in} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo>∑</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mi>h</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= \sum\dot m_{out}h_{out}</annotation></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p><strong>Why a nozzle speeds up the flow:</strong> enthalpy falls and reappears as kinetic energy.</p>
+</section><section class="sec"><h2 id="unsteady">7. Unsteady flow (slides p82-90)</h2>
+<p>Filling or emptying a tank changes the control volume with time.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 215" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="200" y="60" width="150" height="100" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="275" y="100" text-anchor="middle">tank (CV)</text><text x="275" y="122" text-anchor="middle">m1 to m2</text><path d="M40 100 L200 100" fill="none" stroke="currentColor" stroke-width="6"/><text x="105" y="80" text-anchor="middle">supply line h_in</text><path d="M150 90 L170 110 M170 90 L150 110" stroke="currentColor" stroke-width="2"/><text x="160" y="132" text-anchor="middle">valve</text><path d="M275 200 L275 160" fill="none" stroke="currentColor" stroke-width="2"/><path d="M275 160 l-5 9 M275 160 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="282" y="185.0" text-anchor="start">Q or W</text></svg><figcaption>Filling a tank from a supply line is an unsteady process.</figcaption></figure>
+<p><strong>Uniform state, uniform flow (USUF) approximation.</strong></p>
+<ol>
+<li>At any instant the state is <strong>uniform throughout</strong> the CV (though it changes with time).</li>
+<li>The state of the mass crossing each opening is <strong>constant</strong>, though the flow rate may vary.</li>
+</ol>
+<p>Mass: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>−</mo><msub><mi>m</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">m_{in} - m_{out} = m_2 - m_1</annotation></semantics></math></span>.</p>
+<p>Energy (KE and PE of the stationary tank neglected, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">E = U</annotation></semantics></math></span>):</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Q</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>+</mo><mo>∑</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mrow><mo fence="true">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo fence="true">)</mo></mrow><mo>−</mo><mo>∑</mo><msub><mi>m</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mrow><mo fence="true">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo fence="true">)</mo></mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_{net} - W_{net} + \sum m_{in}\left(h + \tfrac{V^2}{2} + gz\right) - \sum m_{out}\left(h + \tfrac{V^2}{2} + gz\right) = m_2u_2 - m_1u_1</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><msub><mi>Q</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>+</mo><mo>∑</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>−</mo><mo>∑</mo><msub><mi>m</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><msup><mi>V</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>g</mi><mi>z</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;Q_{net} - W_{net}  \\ &amp;\quad + \sum m_{in}(h + \tfrac{V^2}{2} + gz)  \\ &amp;\quad - \sum m_{out}(h + \tfrac{V^2}{2} + gz)   \\  &amp;= m_2u_2 - m_1u_1\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p><strong>Perfect gas:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>c</mi><mi>p</mi></msub><mi>T</mi></mrow><annotation encoding="application/x-tex">h = c_pT</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>c</mi><mi>v</mi></msub><mi>T</mi></mrow><annotation encoding="application/x-tex">u = c_vT</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>c</mi><mi>p</mi></msub><mo>−</mo><msub><mi>c</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">R = c_p - c_v</annotation></semantics></math></span>, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> in kelvin.</p>
+<p><strong>Common mistake:</strong> using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> for the mass <strong>inside</strong> the tank, or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> for the mass crossing the opening. Crossing mass carries <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>; stored mass has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span>.</p>
+</section><section class="sec"><h2 id="limits">8. Limitations of the first law (slides p106-116)</h2>
+<p>The first law only says energy is conserved. Two common facts are not covered:</p>
+<ol>
+<li><strong>Processes have a direction.</strong> Heat flows from hot to cold on its own, never the reverse; water flows downhill; current flows to lower potential; fuel burnt driving uphill does not come back by rolling downhill.</li>
+<li><strong>Heat and work differ in quality.</strong> All work can be turned into heat, but no cyclic device can turn all heat into work. Work is the higher form.</li>
+</ol>
+<p>The reverse of any of these would still satisfy the first law. The <strong>second law</strong> fills the gap.</p>
+</section><section class="sec"><h2 id="defs">9. Definitions (slides p117-127)</h2>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat reservoir</td>
+<td>body of infinite heat capacity: absorbs or supplies heat without temperature change</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>reservoir that supplies heat (furnace, sun)</td>
+</tr>
+<tr>
+<td>Sink</td>
+<td>reservoir that absorbs heat (atmosphere, ocean)</td>
+</tr>
+<tr>
+<td>Heat engine</td>
+<td>works in a cycle, takes heat from a source, gives <strong>net work</strong>, rejects heat to a sink</td>
+</tr>
+<tr>
+<td>Reversed heat engine</td>
+<td>works in a cycle, moves heat from cold to hot using external work</td>
+</tr>
+<tr>
+<td>Refrigerator</td>
+<td>reversed engine whose purpose is to <strong>remove</strong> heat from the cold body</td>
+</tr>
+<tr>
+<td>Heat pump</td>
+<td>reversed engine whose purpose is to <strong>supply</strong> heat to the hot body</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="60" y="10" width="150" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="135" y="32" text-anchor="middle">source T1</text><rect x="60" y="196" width="150" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="135" y="218" text-anchor="middle">sink T2</text><circle cx="135" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="135" y="125" text-anchor="middle">HE</text><path d="M135 44 L135 92" fill="none" stroke="currentColor" stroke-width="2"/><path d="M135 92 l-5 -9 M135 92 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="142" y="73.0" text-anchor="start">Q1</text><path d="M135 148 L135 196" fill="none" stroke="currentColor" stroke-width="2"/><path d="M135 196 l-5 -9 M135 196 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="142" y="177.0" text-anchor="start">Q2</text><path d="M163 120 L220 120" fill="none" stroke="currentColor" stroke-width="2"/><path d="M220 120 l-9 -5 M220 120 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="191.5" y="113" text-anchor="middle">W</text><rect x="320" y="10" width="150" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="395" y="32" text-anchor="middle">source T1</text><rect x="320" y="196" width="150" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="395" y="218" text-anchor="middle">sink T2</text><circle cx="395" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="395" y="125" text-anchor="middle">RHE</text><path d="M395 92 L395 44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M395 44 l-5 9 M395 44 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="402" y="73.0" text-anchor="start">Q1</text><path d="M395 196 L395 148" fill="none" stroke="currentColor" stroke-width="2"/><path d="M395 148 l-5 9 M395 148 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="402" y="177.0" text-anchor="start">Q2</text><path d="M475 120 L423 120" fill="none" stroke="currentColor" stroke-width="2"/><path d="M423 120 l9 -5 M423 120 l9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="449.0" y="113" text-anchor="middle">W</text></svg><figcaption>Heat engine (left) and reversed heat engine (right).</figcaption></figure>
+</section><section class="sec"><h2 id="cop">10. Efficiency and COP (slides p128-132)</h2>
+<p>Performance = <strong>what you want</strong> / <strong>what you pay</strong>.</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mi>W</mi><msub><mi>Q</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><msub><mi>Q</mi><mn>1</mn></msub></mfrac><mspace width="2em"/><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>Q</mi><mn>1</mn></msub><mi>W</mi></mfrac><mo>=</mo><mfrac><msub><mi>Q</mi><mn>1</mn></msub><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow></mfrac><mspace width="2em"/><mi>C</mi><mi>O</mi><msub><mi>P</mi><mi>R</mi></msub><mo>=</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><mi>W</mi></mfrac><mo>=</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta = \frac{W}{Q_1} = 1 - \frac{Q_2}{Q_1} \qquad COP_{HP} = \frac{Q_1}{W} = \frac{Q_1}{Q_1 - Q_2} \qquad COP_R = \frac{Q_2}{W} = \frac{Q_2}{Q_1 - Q_2}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>η</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>W</mi><msub><mi>Q</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><msub><mi>Q</mi><mn>1</mn></msub></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>Q</mi><mn>1</mn></msub><mi>W</mi></mfrac><mo>=</mo><mfrac><msub><mi>Q</mi><mn>1</mn></msub><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mi>R</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><mi>W</mi></mfrac><mo>=</mo><mfrac><msub><mi>Q</mi><mn>2</mn></msub><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\eta &amp;= \frac{W}{Q_1} = 1 - \frac{Q_2}{Q_1}  \\  COP_{HP} &amp;= \frac{Q_1}{W} = \frac{Q_1}{Q_1 - Q_2}  \\  COP_R &amp;= \frac{Q_2}{W} = \frac{Q_2}{Q_1 - Q_2}\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_1</annotation></semantics></math></span> is the heat at the hot side, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span> at the cold side. Always <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi></mrow></msub><mo>=</mo><mi>C</mi><mi>O</mi><msub><mi>P</mi><mi>R</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">COP_{HP} = COP_R + 1</annotation></semantics></math></span>.</p>
+</section><section class="sec"><h2 id="statements">11. Statements of the second law (slides p135-138)</h2>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>Kelvin-Planck.</strong> It is impossible to construct a device that operates in a cycle and converts <strong>all</strong> the heat received into work (it must reject some heat).</p></div></div><div class="frow wide"><div class="fml"><p><strong>Clausius.</strong> It is impossible to construct a device that operates in a cycle and transfers heat from a cold body to a hot body <strong>without external work</strong>.</p></div></div></div>
+
+<p><strong>PMM2</strong> (perpetual motion machine of the second kind) is a device that breaks the second law: type 1 breaks Kelvin-Planck (a 100 % efficient engine); type 2 breaks Clausius (a free refrigerator).</p>
+</section><section class="sec"><h2 id="equiv">12. The two statements are equivalent (slides p139-145)</h2>
+<p>Breaking either one lets us break the other.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="30" y="10" width="330" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="195" y="32" text-anchor="middle">source</text><rect x="30" y="196" width="330" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="195" y="218" text-anchor="middle">sink</text><circle cx="110" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="110" y="125" text-anchor="middle">HE*</text><circle cx="280" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="280" y="125" text-anchor="middle">R</text><path d="M110 44 L110 92" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 92 l-5 -9 M110 92 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="103" y="73.0" text-anchor="end">Q1</text><path d="M138 120 L252 120" fill="none" stroke="currentColor" stroke-width="2"/><path d="M252 120 l-9 -5 M252 120 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="195.0" y="113" text-anchor="middle">W = Q1</text><path d="M280 92 L280 44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M280 44 l-5 9 M280 44 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="287" y="73.0" text-anchor="start">Q1 + Q2</text><path d="M280 196 L280 148" fill="none" stroke="currentColor" stroke-width="2"/><path d="M280 148 l-5 9 M280 148 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="287" y="177.0" text-anchor="start">Q2</text></svg><figcaption>An engine HE* that breaks Kelvin-Planck drives a refrigerator: together they move heat uphill for free.</figcaption></figure>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" font-family="sans-serif" font-size="14" fill="currentColor"><rect x="30" y="10" width="330" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="195" y="32" text-anchor="middle">source</text><rect x="30" y="196" width="330" height="34" fill="none" opacity="1" stroke="currentColor" stroke-width="2"/><text x="195" y="218" text-anchor="middle">sink</text><circle cx="110" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="110" y="125" text-anchor="middle">R*</text><circle cx="280" cy="120" r="28" fill="none" stroke="currentColor" stroke-width="2"/><text x="280" y="125" text-anchor="middle">HE</text><path d="M110 92 L110 44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 44 l-5 9 M110 44 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="103" y="73.0" text-anchor="end">Q2</text><path d="M110 196 L110 148" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 148 l-5 9 M110 148 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><text x="103" y="177.0" text-anchor="end">Q2</text><path d="M280 44 L280 92" fill="none" stroke="currentColor" stroke-width="2"/><path d="M280 92 l-5 -9 M280 92 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="287" y="73.0" text-anchor="start">Q1</text><path d="M280 148 L280 196" fill="none" stroke="currentColor" stroke-width="2"/><path d="M280 196 l-5 -9 M280 196 l5 -9" fill="none" stroke="currentColor" stroke-width="2"/><text x="287" y="177.0" text-anchor="start">Q2</text><path d="M308 120 L385 120" fill="none" stroke="currentColor" stroke-width="2"/><path d="M385 120 l-9 -5 M385 120 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="346.5" y="113" text-anchor="middle">W = Q1 - Q2</text></svg><figcaption>A free refrigerator R* beside an ordinary engine: together they turn heat from one reservoir wholly into work.</figcaption></figure>
+<p>(Step-by-step proofs are on the Derivations page.)</p>
+</section><section class="sec"><h2 id="irrev">13. Reversibility and its enemies (slides p149-171)</h2>
+<p><strong>Reversible process:</strong> can be retraced so that both system and surroundings are restored. It is an ideal.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Cause of irreversibility</th>
+<th>Why it cannot be undone</th>
+<th>Everyday example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Cause of irreversibility">Friction</td><td data-l="Why it cannot be undone">heat appears in both directions; removing it changes the surroundings</td><td data-l="Everyday example">block dragged on a surface</td></tr>
+<tr><td data-l="Cause of irreversibility">Unrestrained expansion</td><td data-l="Why it cannot be undone">no work comes out, but work is needed to compress back</td><td data-l="Everyday example">membrane bursts into vacuum</td></tr>
+<tr><td data-l="Cause of irreversibility">Heat transfer through a finite temperature difference</td><td data-l="Why it cannot be undone">returning the heat needs a heat pump and work</td><td data-l="Everyday example">hot tea cooling in air</td></tr>
+<tr><td data-l="Cause of irreversibility">Mixing</td><td data-l="Why it cannot be undone">separating needs work and heat transfer</td><td data-l="Everyday example">N<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span> and O<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">_2</annotation></semantics></math></span> mixing</td></tr>
+<tr><td data-l="Cause of irreversibility">Others</td><td data-l="Why it cannot be undone">hysteresis, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">I^2R</annotation></semantics></math></span> losses, combustion, water falling</td><td data-l="Everyday example"></td></tr>
+</tbody>
+</table></div>
+<p><strong>Identify the cause (slide p167, instructor notes):</strong> car on a road: friction and combustion; walking: friction; germination and curing of cement: heat transfer through a finite temperature difference; throttling: unrestrained expansion; sugar solution: mixing.</p>
+<div class="sub"><h3 id="internal">Internally and externally reversible</h3>
+<p>Heat transfer across an <strong>infinitesimal</strong> temperature difference is reversible. Across a <strong>finite</strong> difference the process may be <strong>internally reversible</strong> (the system itself passes through equilibrium states) but is <strong>externally irreversible</strong>. A fully reversible quasi-static process is both.</p>
+</div></section><section class="sec"><h2 id="corollaries">14. Corollaries: the limit on efficiency (slides p173-201)</h2>
+<p>A <strong>reversible heat engine</strong> works on a reversible cycle and can run backwards as a heat pump, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mrow><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\eta_{rev} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi><mo separator="true">,</mo><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= 1/COP_{HP,rev}</annotation></semantics></math></span>.</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><strong>Corollary 1.</strong> No engine can be more efficient than a reversible engine working between the same two reservoirs.</p></div></div><div class="frow wide"><div class="fml"><p><strong>Corollary 2.</strong> All reversible engines working between the same two reservoirs have the same efficiency.</p></div></div></div>
+
+<p><strong>Idea of the proof:</strong> suppose the contrary, run the weaker engine backwards, and the pair produces work from a single reservoir, which Kelvin-Planck forbids.</p>
+</section><section class="sec"><h2 id="absolute">15. Absolute thermodynamic temperature scale (slides p205-229)</h2>
+<p>Corollary 2 says <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mrow><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\eta_{rev} = f(T_1, T_2)</annotation></semantics></math></span> only, with no dependence on the working substance. So temperature can be defined <strong>without any thermometric substance</strong>. Kelvin's choice:</p>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>T</mi><mn>1</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac><mspace width="2em"/><mo>⇒</mo><mspace width="2em"/><msub><mi>η</mi><mrow><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{Q_1}{Q_2} = \frac{T_1}{T_2} \qquad\Rightarrow\qquad \eta_{rev} = 1 - \frac{T_2}{T_1}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mfrac></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>T</mi><mn>1</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⇒</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>η</mi><mrow><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\frac{Q_1}{Q_2} &amp;= \frac{T_1}{T_2}  \\  &amp;\Rightarrow  \\  \eta_{rev} &amp;= 1 - \frac{T_2}{T_1}\end{aligned}</annotation></semantics></math></span></span></p></div></div></div>
+
+<p>(valid only for reversible engines).</p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No negative absolute temperature</td>
+<td>a sink at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>T</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">-T_L</annotation></semantics></math></span> would give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta &gt; 1</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Absolute zero cannot be reached in a finite number of operations</td>
+<td>the last engine rejecting to 0 K would reject no heat, that is, be 100 % efficient</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>kelvin (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> K step <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 1</annotation></semantics></math></span> C step, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> C <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>273.15</mn></mrow><annotation encoding="application/x-tex">= 273.15</annotation></semantics></math></span> K); rankine (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> F <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>459.67</mn></mrow><annotation encoding="application/x-tex">= 459.67</annotation></semantics></math></span> R)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fixing the scale: a reversible engine between steam and ice points has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.268</mn></mrow><annotation encoding="application/x-tex">\eta = 0.268</annotation></semantics></math></span>. With 100 divisions between them, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>a</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{steam} </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mi mathvariant="normal">/</mi><mn>0.268</mn></mrow><annotation encoding="application/x-tex">= 100/0.268 </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>373.13</mn></mrow><annotation encoding="application/x-tex">= 373.13</annotation></semantics></math></span> K and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>273.13</mn></mrow><annotation encoding="application/x-tex">T_{ice} = 273.13</annotation></semantics></math></span> K (instructor notes' rounded values).</p>
+</section><section class="sec"><h2 id="carnot">16. The Carnot cycle (slides p233-244)</h2>
+<p>Two reversible isothermals and two reversible adiabatics, with gas in a frictionless piston-cylinder, a source, a sink and an insulating cap.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 265" font-family="sans-serif" font-size="14" fill="currentColor"><path d="M60 20 L60 240 L420 240" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60 20 l-5 9 M60 20 l5 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M420 240 l-9 -5 M420 240 l-9 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="420" y="262" text-anchor="end">volume</text><text x="52" y="26" text-anchor="end">p</text><path d="M120 140 C 130 100 140 70 160 50" fill="none" stroke="currentColor" stroke-width="2"/><path d="M160 50 C 200 95 240 108 300 116" fill="none" stroke="currentColor" stroke-width="2"/><path d="M300 116 C 330 150 350 175 380 195" fill="none" stroke="currentColor" stroke-width="2"/><path d="M380 195 C 290 190 200 180 120 140" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="120" cy="140" r="4"/><circle cx="160" cy="50" r="4"/><circle cx="300" cy="116" r="4"/><circle cx="380" cy="195" r="4"/><text x="106" y="144" text-anchor="middle">1</text><text x="160" y="40" text-anchor="middle">2</text><text x="312" y="108" text-anchor="middle">3</text><text x="394" y="200" text-anchor="middle">4</text><text x="238" y="84" text-anchor="middle">Q_H at T_H</text><text x="235" y="210" text-anchor="middle">Q_C at T_C</text><text x="96" y="90" text-anchor="middle">isentropic</text><text x="396" y="150" text-anchor="middle">isentropic</text></svg><figcaption>Carnot power cycle.</figcaption></figure>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Process (slides' numbering)</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-2</td>
+<td>insulated: isentropic compression, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>C</mi></msub><mo>→</mo><msub><mi>T</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">T_C \to T_H</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>2-3</td>
+<td>on the source: isothermal expansion, heat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">Q_H</annotation></semantics></math></span> in</td>
+</tr>
+<tr>
+<td>3-4</td>
+<td>insulated: isentropic expansion, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>→</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_H \to T_C</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>4-1</td>
+<td>on the sink: isothermal compression, heat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">Q_C</annotation></semantics></math></span> out</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box"><div class="frow wide"><div class="fml"><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>η</mi><mrow><mi>C</mi><mi>a</mi><mi>r</mi><mi>n</mi><mi>o</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><msub><mi>T</mi><mi>H</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\eta_{Carnot} = 1 - \frac{T_C}{T_H}</annotation></semantics></math></span></p></div></div></div>
+
+<p>It matches the reversible engine result, as it must.</p>
+<p><strong>Why it is impractical:</strong> every process must be reversible; a frictionless piston does not exist; the isothermal strokes need very slow piston motion while the adiabatic strokes need very fast motion.</p>
+<p><strong>Reversed Carnot cycle</strong> (same path, reversed):</p>
+<p><span class="dm-w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mi>R</mi></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac><mspace width="2em"/><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>H</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">COP_R = \frac{T_C}{T_H - T_C} \qquad COP_{HP} = \frac{T_H}{T_H - T_C}</annotation></semantics></math></span></span><span class="dm-n"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mi>R</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>C</mi><mi>O</mi><msub><mi>P</mi><mrow><mi>H</mi><mi>P</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><msub><mi>T</mi><mi>H</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}COP_R &amp;= \frac{T_C}{T_H - T_C}  \\  COP_{HP} &amp;= \frac{T_H}{T_H - T_C}\end{aligned}</annotation></semantics></math></span></span></p>
+<p><em>(Slide p242 words the heat exchange at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_C</annotation></semantics></math></span> as heat "rejected" and at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">T_H</annotation></semantics></math></span> as "received"; in a refrigerator heat is absorbed at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_C</annotation></semantics></math></span> and rejected at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">T_H</annotation></semantics></math></span>.)</em></p>
+</section><section class="sec"><h2 id="recap">Recap</h2>
+<div class="box"><div class="frow wide"><div class="fml"><ul>
+<li>SFEE: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>W</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot Q - \dot W </annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><msup><mi>V</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \dot m(\Delta h + \Delta V^2/2 + g\Delta z)</annotation></semantics></math></span>.</li>
+<li>Unsteady: stored mass has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span>, crossing mass has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>.</li>
+<li>Engine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>W</mi><mi mathvariant="normal">/</mi><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\eta = W/Q_1</annotation></semantics></math></span>; refrigerator <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>O</mi><mi>P</mi><mo>=</mo><msub><mi>Q</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">COP = Q_2/W</annotation></semantics></math></span>; heat pump <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>O</mi><mi>P</mi><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">COP = Q_1/W</annotation></semantics></math></span>.</li>
+<li>Kelvin-Planck and Clausius are equivalent.</li>
+<li>Reversible is best: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\eta_{max} = 1 - T_2/T_1</annotation></semantics></math></span> (kelvin).</li>
+</ul></div></div></div>
+
+</section><section class="sec"><h2 id="n-tips">17. Which method to use, and exam tips</h2>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>You are asked for</th>
+<th>Use</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="You are asked for">Power or exit state of one device</td><td data-l="Use">steady flow energy equation</td><td data-l="Condition">properties steady in time</td></tr>
+<tr><td data-l="You are asked for">Nozzle exit velocity</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">V_2</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msqrt><mrow><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">=\sqrt{V_1^2+2(h_1-h_2)}</annotation></semantics></math></span></td><td data-l="Condition">adiabatic, no work, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> in J/kg</td></tr>
+<tr><td data-l="You are asked for">Several streams</td><td data-l="Use">mass balance, then energy balance</td><td data-l="Condition">steady</td></tr>
+<tr><td data-l="You are asked for">Tank filling or emptying</td><td data-l="Use"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>−</mo><mi>W</mi><mo>+</mo><msub><mi>m</mi><mi>i</mi></msub><msub><mi>h</mi><mi>i</mi></msub><mo>−</mo><msub><mi>m</mi><mi>o</mi></msub><msub><mi>h</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">Q-W+m_ih_i-m_oh_o</annotation></semantics></math></span>​<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">=m_2u_2-m_1u_1</annotation></semantics></math></span></td><td data-l="Condition">uniform state, uniform flow</td></tr>
+<tr><td data-l="You are asked for">Best efficiency or COP</td><td data-l="Use">temperature ratio formulas</td><td data-l="Condition">reversible device</td></tr>
+<tr><td data-l="You are asked for">Whether a claim is possible</td><td data-l="Use">compare <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">1-T_2/T_1</annotation></semantics></math></span></td><td data-l="Condition">temperatures in kelvin</td></tr>
+<tr><td data-l="You are asked for">Engines in series or driving a refrigerator</td><td data-l="Use">energy arrows plus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q/T</annotation></semantics></math></span> relations</td><td data-l="Condition">draw every reservoir</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> in kJ/kg, divide <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V^2/2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">gz</annotation></semantics></math></span> by 1000.</li>
+<li>Crossing mass carries <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>; mass stored in a tank has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span>.</li>
+<li>Statements and corollaries: write the statement, draw the device sketch, then the argument in numbered steps and the conclusion.</li>
+</ul></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>
