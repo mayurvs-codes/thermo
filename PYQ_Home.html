@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Previous Year Questions</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:1em 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:.85em;opacity:.8}
+:root{--u:#4a5560}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html" class="on">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#g-unit-1-basic-concepts-work-heat-and-firs">Unit 1: Basic Concepts, Work, Heat and First Law (Closed System)</a><a class="i2" href="#g-unit-2-first-law-for-open-systems-and-se">Unit 2: First Law for Open Systems and Second Law</a><a class="i2" href="#g-unit-3-entropy-mixtures-pure-substances-">Unit 3: Entropy, Mixtures, Pure Substances and Vapour Power Cycles</a><a class="i2" href="#g-unit-4-gas-power-cycles-refrigeration-an">Unit 4: Gas Power Cycles, Refrigeration and Air Conditioning</a></div></details></div><div class="row2"><a href="PYQ_Home.html" class="on">Topics</a><a href="PYQ_Statistics.html"><span class="lg">Statistics</span><span class="sh">Stats</span></a><a href="PYQ_Unit-1.html"><span class="lg">Unit 1 PYQs</span><span class="sh">U1</span></a><a href="PYQ_Unit-2.html"><span class="lg">Unit 2 PYQs</span><span class="sh">U2</span></a><a href="PYQ_Unit-3.html"><span class="lg">Unit 3 PYQs</span><span class="sh">U3</span></a><a href="PYQ_Unit-4.html"><span class="lg">Unit 4 PYQs</span><span class="sh">U4</span></a></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#g-unit-1-basic-concepts-work-heat-and-firs">Unit 1: Basic Concepts, Work, Heat and First Law (Closed System)</a><a class="i2" href="#g-unit-2-first-law-for-open-systems-and-se">Unit 2: First Law for Open Systems and Second Law</a><a class="i2" href="#g-unit-3-entropy-mixtures-pure-substances-">Unit 3: Entropy, Mixtures, Pure Substances and Vapour Power Cycles</a><a class="i2" href="#g-unit-4-gas-power-cycles-refrigeration-an">Unit 4: Gas Power Cycles, Refrigeration and Air Conditioning</a></aside><main><h1>Previous Year Questions</h1><p>Engineering Thermodynamics and its Applications (UE25ME251A). 18 end semester papers (2023-2026): 356 question parts, 181 different questions, 181 solved. The numbers show how many different questions each topic has for each marks value.</p><div class="jump"><a href="#g-unit-1-basic-concepts-work-heat-and-firs">Unit 1: Basic Concepts, Work, Heat and First Law (Closed System)</a><a href="#g-unit-2-first-law-for-open-systems-and-se">Unit 2: First Law for Open Systems and Second Law</a><a href="#g-unit-3-entropy-mixtures-pure-substances-">Unit 3: Entropy, Mixtures, Pure Substances and Vapour Power Cycles</a><a href="#g-unit-4-gas-power-cycles-refrigeration-an">Unit 4: Gas Power Cycles, Refrigeration and Air Conditioning</a></div><p><a href="PYQ_Statistics.html">PYQ statistics: marks by unit and topic, repeats, paper by paper</a></p>
+<section class="sec"><h2 id="g-unit-1-basic-concepts-work-heat-and-firs">Unit 1: Basic Concepts, Work, Heat and First Law (Closed System)</h2>
+<p><a href="PYQ_Unit-1.html">Open the page</a>: 54 of 54 solved.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>4m</th>
+<th>5m</th>
+<th>6m</th>
+<th>8m</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="PYQ_Unit-1.html#t-systems-properties-equilibrium-and-proce">Systems, properties, equilibrium and processes</a></td><td data-l="4m">14</td><td data-l="5m">2</td><td data-l="6m">-</td><td data-l="8m">-</td><td data-l="Total">16</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-1.html#t-temperature-and-thermometry">Temperature and thermometry</a></td><td data-l="4m">1</td><td data-l="5m">3</td><td data-l="6m">5</td><td data-l="8m">-</td><td data-l="Total">9</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-1.html#t-work-and-heat">Work and heat</a></td><td data-l="4m">-</td><td data-l="5m">2</td><td data-l="6m">4</td><td data-l="8m">-</td><td data-l="Total">6</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-1.html#t-first-law-for-a-closed-system">First law for a closed system</a></td><td data-l="4m">12</td><td data-l="5m">1</td><td data-l="6m">9</td><td data-l="8m">1</td><td data-l="Total">23</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="g-unit-2-first-law-for-open-systems-and-se">Unit 2: First Law for Open Systems and Second Law</h2>
+<p><a href="PYQ_Unit-2.html">Open the page</a>: 38 of 38 solved.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>4m</th>
+<th>5m</th>
+<th>6m</th>
+<th>7m</th>
+<th>8m</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="PYQ_Unit-2.html#t-steady-flow-energy-equation">Steady flow energy equation</a></td><td data-l="4m">3</td><td data-l="5m">1</td><td data-l="6m">8</td><td data-l="7m">-</td><td data-l="8m">-</td><td data-l="Total">12</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-2.html#t-unsteady-flow">Unsteady flow</a></td><td data-l="4m">1</td><td data-l="5m">-</td><td data-l="6m">1</td><td data-l="7m">-</td><td data-l="8m">-</td><td data-l="Total">2</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-2.html#t-second-law-heat-engines-refrigerators-an">Second law, heat engines, refrigerators and COP</a></td><td data-l="4m">12</td><td data-l="5m">1</td><td data-l="6m">3</td><td data-l="7m">1</td><td data-l="8m">-</td><td data-l="Total">17</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-2.html#t-reversible-engines-and-the-carnot-cycle">Reversible engines and the Carnot cycle</a></td><td data-l="4m">-</td><td data-l="5m">-</td><td data-l="6m">5</td><td data-l="7m">1</td><td data-l="8m">1</td><td data-l="Total">7</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="g-unit-3-entropy-mixtures-pure-substances-">Unit 3: Entropy, Mixtures, Pure Substances and Vapour Power Cycles</h2>
+<p><a href="PYQ_Unit-3.html">Open the page</a>: 62 of 62 solved.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>4m</th>
+<th>5m</th>
+<th>6m</th>
+<th>7m</th>
+<th>8m</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="PYQ_Unit-3.html#t-entropy">Entropy</a></td><td data-l="4m">8</td><td data-l="5m">1</td><td data-l="6m">9</td><td data-l="7m">2</td><td data-l="8m">-</td><td data-l="Total">20</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-3.html#t-availability-and-exergy">Availability and exergy</a></td><td data-l="4m">5</td><td data-l="5m">-</td><td data-l="6m">5</td><td data-l="7m">-</td><td data-l="8m">-</td><td data-l="Total">10</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-3.html#t-gas-mixtures-and-real-gases">Gas mixtures and real gases</a></td><td data-l="4m">4</td><td data-l="5m">1</td><td data-l="6m">5</td><td data-l="7m">-</td><td data-l="8m">-</td><td data-l="Total">10</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-3.html#t-pure-substances-and-steam">Pure substances and steam</a></td><td data-l="4m">5</td><td data-l="5m">-</td><td data-l="6m">6</td><td data-l="7m">-</td><td data-l="8m">1</td><td data-l="Total">12</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-3.html#t-rankine-cycle">Rankine cycle</a></td><td data-l="4m">3</td><td data-l="5m">-</td><td data-l="6m">6</td><td data-l="7m">1</td><td data-l="8m">-</td><td data-l="Total">10</td></tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="g-unit-4-gas-power-cycles-refrigeration-an">Unit 4: Gas Power Cycles, Refrigeration and Air Conditioning</h2>
+<p><a href="PYQ_Unit-4.html">Open the page</a>: 27 of 27 solved.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th>Topic</th>
+<th>4m</th>
+<th>5m</th>
+<th>6m</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="Topic"><a href="PYQ_Unit-4.html#t-otto-and-diesel-cycles">Otto and Diesel cycles</a></td><td data-l="4m">2</td><td data-l="5m">-</td><td data-l="6m">5</td><td data-l="Total">7</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-4.html#t-brayton-cycle">Brayton cycle</a></td><td data-l="4m">2</td><td data-l="5m">-</td><td data-l="6m">1</td><td data-l="Total">3</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-4.html#t-refrigeration">Refrigeration</a></td><td data-l="4m">1</td><td data-l="5m">1</td><td data-l="6m">4</td><td data-l="Total">6</td></tr>
+<tr><td data-l="Topic"><a href="PYQ_Unit-4.html#t-air-conditioning-and-psychrometry">Air conditioning and psychrometry</a></td><td data-l="4m">5</td><td data-l="5m">1</td><td data-l="6m">5</td><td data-l="Total">11</td></tr>
+</tbody>
+</table></div></section></main><a class="fab" href="#top">Top &uarr;</a></body></html>
