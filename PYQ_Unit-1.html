@@ -585,19 +585,30 @@ table.t-wide.t10 math{font-size:1em}
 <div class="qhead"><span class="id">PYQ-O03-1c</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked 3 times: Oct 2020 UE19ME202 Q1.b (2m); Dec 2013 11ME203 Q1.c (4m); Dec 2011 10ME208 Q1.c (4m) | Detailed topics: Intensive and extensive properties: classify a list of properties</span></div>
 <div class="qtext"><p>Classify as intensive and extensive properties: (i) volume (ii) pressure (iii) enthalpy (iv) density.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Rule:</strong> an extensive property depends on the mass of the system; an intensive one does not.</p>
-<div class="tsc"><table class="stk">
+<div class="tsc"><table>
 <thead>
 <tr>
 <th>Property</th>
 <th>Type</th>
-<th>Reason</th>
 </tr>
 </thead>
 <tbody>
-<tr><td data-l="Property">Volume</td><td data-l="Type">extensive</td><td data-l="Reason">doubles when the mass doubles</td></tr>
-<tr><td data-l="Property">Pressure</td><td data-l="Type">intensive</td><td data-l="Reason">same in each half of the system</td></tr>
-<tr><td data-l="Property">Enthalpy</td><td data-l="Type">extensive</td><td data-l="Reason"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">H = U + pV</annotation></semantics></math></span> grows with the mass</td></tr>
-<tr><td data-l="Property">Density</td><td data-l="Type">intensive</td><td data-l="Reason">mass per unit volume, independent of size</td></tr>
+<tr>
+<td>Volume</td>
+<td>extensive</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>intensive</td>
+</tr>
+<tr>
+<td>Enthalpy</td>
+<td>extensive</td>
+</tr>
+<tr>
+<td>Density</td>
+<td>intensive</td>
+</tr>
 </tbody>
 </table></div></div></details>
 </section>
@@ -792,29 +803,6 @@ table.t-wide.t10 math{font-size:1em}
 <div class="qhead"><span class="id">PYQ-P01-1b</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked 3 times: May 2026 UE20ME202 Q1.b (4m); May 2023 UE21ME251A Q1.b (4m); Dec 2019 UE18ME202 Q1.b (4m) | Detailed topics: Quasi-static process: definition, test on a process path, comparison with reversible</span></div>
 <div class="qtext"><p>What is a quasi-static process? Compare it with a reversible process. Illustrate with an example.</p></div>
 <details open><summary>Solution</summary><div class="ans"><p><strong>Definition:</strong> a quasi-static process is one in which the departure from thermodynamic equilibrium is infinitesimal, so every state passed through is (nearly) an equilibrium state.</p>
-<p><strong>Comparison with a reversible process:</strong></p>
-<div class="tsc"><table>
-<thead>
-<tr>
-<th>Quasi-static</th>
-<th>Reversible</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>defined by the <strong>system</strong> staying in equilibrium</td>
-<td>system <strong>and surroundings</strong> can be restored</td>
-</tr>
-<tr>
-<td>path is known and can be drawn</td>
-<td>path can be retraced with no change left anywhere</td>
-</tr>
-<tr>
-<td>may still involve friction or a finite temperature difference outside</td>
-<td>no friction or other irreversibility</td>
-</tr>
-</tbody>
-</table></div>
 <p><strong>Diagram:</strong></p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" font-family="sans-serif" font-size="13" fill="currentColor">
 <g stroke="currentColor" fill="none" stroke-width="2">
@@ -828,17 +816,40 @@ table.t-wide.t10 math{font-size:1em}
 <g stroke="currentColor" stroke-width="2" fill="none"><path d="M215 112 L320 112 M312 106 L320 112 L312 118"/></g>
 <text x="268" y="104" text-anchor="middle" font-size="11">small steps</text>
 </svg><figcaption>Weights removed one at a time: quasi-static.</figcaption></figure>
-<p><strong>Example:</strong> a gas under a loaded piston expands while small weights are removed one by one. Removing all at once is not quasi-static.</p>
-<p><strong>Conclusion:</strong> a quasi-static process without dissipation is reversible; the course treats the quasi-static path as retraceable.</p></div></details>
+<p><strong>Comparison with a reversible process:</strong></p>
+<div class="tsc"><table>
+<thead>
+<tr>
+<th>Quasi-static</th>
+<th>Reversible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the <strong>system</strong> stays in equilibrium</td>
+<td>system <strong>and surroundings</strong> can be restored</td>
+</tr>
+<tr>
+<td>path known; can be drawn</td>
+<td>path retraced with no change left anywhere</td>
+</tr>
+<tr>
+<td>may still have friction</td>
+<td>no friction or other irreversibility</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> removing small weights one by one from a loaded piston is quasi-static; removing all at once is not.</p>
+<p><strong>Conclusion:</strong> a quasi-static process without friction is reversible.</p></div></details>
 </section>
 
 <section class="q" id="PYQ-P02-1b">
 <div class="qhead"><span class="id">PYQ-P02-1b</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked 5 times: May 2025 UE21ME251A Q1.b (4m); May 2025 UE20ME202 Q1.b (4m); Dec 2023 UE20ME202 Q1.b (4m); Dec 2023 UE18ME202 Q1.b (4m); Jul 2023 UE20ME202 Q1.b (4m) | Detailed topics: Thermodynamic equilibrium (definition, thermal versus thermodynamic, is a given case in equilibrium); Homogeneous and heterogeneous system (water and ice)</span></div>
 <div class="qtext"><p>(i) Define thermodynamic equilibrium. How is it different from thermal equilibrium? (ii) Consider a mixture of water and ice. Is this a homogeneous or a heterogeneous system? Explain your answer.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>(i) Definition:</strong> thermodynamic equilibrium means no macroscopic property changes when the system is isolated from its surroundings. It requires mechanical, thermal and chemical (also electrical and phase) equilibrium together.</p>
-<p><strong>Difference:</strong> <strong>thermal equilibrium</strong> means only that there is no temperature difference; it is one part of thermodynamic equilibrium.</p>
+<details open><summary>Solution</summary><div class="ans"><p><strong>(i) Definition:</strong> thermodynamic equilibrium means no macroscopic property changes when the system is isolated; it needs mechanical, thermal and chemical equilibrium together.</p>
+<p><strong>Difference:</strong> thermal equilibrium is only one part of it: no temperature difference.</p>
 <p><strong>(ii) Answer: heterogeneous.</strong></p>
-<p><strong>Reason:</strong> water with ice has two phases separated by a boundary where physical properties change abruptly. The chemical composition is the same in both, so it is still a pure substance.</p></div></details>
+<p><strong>Reason:</strong> ice and water are two phases separated by a boundary; the chemical composition is the same, so it is still a pure substance.</p></div></details>
 </section>
 
 <section class="q" id="PYQ-P03-1b">
@@ -854,13 +865,9 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-O06-1b">
 <div class="qhead"><span class="id">PYQ-O06-1b</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked once: Dec 2015 14ME203 Q1.b (4m) | Detailed topics: Thermodynamic equilibrium (definition, thermal versus thermodynamic, is a given case in equilibrium)</span></div>
 <div class="qtext"><p>What do you mean by thermodynamic equilibrium? Gas enclosed in a rigid metallic vessel at 25 °C is brought into an environment at 100 °C. Is this system in thermodynamic equilibrium? Explain.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definition:</strong> a system is in thermodynamic equilibrium when it is simultaneously in mechanical (no unbalanced force), thermal (uniform temperature, no heat flow) and chemical (no reaction or diffusion) equilibrium, so that none of its properties tends to change.</p>
-<p><strong>Explanation (the vessel):</strong></p>
-<ul>
-<li>The gas at 25 °C is placed in surroundings at 100 °C, separated by a metal (conducting) wall.</li>
-<li>Heat flows into the gas, so its temperature and pressure change with time.</li>
-</ul>
-<p><strong>Answer:</strong> <strong>the system is not in thermodynamic equilibrium</strong> with these surroundings; it reaches equilibrium only when the gas is at 100 °C.</p></div></details>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Definition:</strong> a system is in thermodynamic equilibrium when it is in mechanical, thermal and chemical equilibrium together, so no property tends to change.</p>
+<p><strong>Answer: not in thermodynamic equilibrium.</strong></p>
+<p><strong>Reason:</strong> the gas at 25 °C is surrounded at 100 °C through a conducting metal wall, so heat flows in and its temperature and pressure change with time, until the gas reaches 100 °C.</p></div></details>
 </section>
 
 </div></section><section class="sec"><h2 id="t-zeroth-law-diathermal-and-adiabatic-wall">Zeroth law, diathermal and adiabatic walls</h2>
@@ -1429,17 +1436,22 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-O08-1c">
 <div class="qhead"><span class="id">PYQ-O08-1c</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked once: Dec 2016 UE15ME202 Q1.c (4m) | Detailed topics: Heat and work: sign convention, similarities and differences, heat or work for a chosen boundary</span></div>
 <div class="qtext"><p>List two similarities and two dissimilarities between heat and work.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>Definitions:</strong> heat is energy in transition because of a temperature difference; work is energy in transition whose sole external effect can be the raising of a weight.</p>
-<p><strong>Similarities:</strong></p>
-<ol>
-<li>Both are energy in transit, recognised only at the system boundary.</li>
-<li>Both are path functions with inexact differentials (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\delta Q</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\delta W</annotation></semantics></math></span>), not properties.</li>
-</ol>
-<p><strong>Dissimilarities:</strong></p>
-<ol>
-<li>Heat is transferred because of a temperature difference; work is not.</li>
-<li>The sole effect of work can always be the raising of a weight; heat cannot be completely converted to work in a cycle.</li>
-</ol></div></details>
+<details open><summary>Solution</summary><div class="ans"><p><strong>Definitions:</strong> heat is energy in transition due to a temperature difference; work is energy in transition whose sole external effect could be raising a weight.</p>
+<div class="tsc"><table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Heat</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="">Similarity 1</td><td data-l="Heat">energy in transit, seen only at the boundary</td><td data-l="Work">same</td></tr>
+<tr><td data-l="">Similarity 2</td><td data-l="Heat">path function, inexact differential</td><td data-l="Work">same</td></tr>
+<tr><td data-l="">Difference 1</td><td data-l="Heat">caused by a temperature difference</td><td data-l="Work">not caused by a temperature difference</td></tr>
+<tr><td data-l="">Difference 2</td><td data-l="Heat">cannot be fully converted to work in a cycle</td><td data-l="Work">can be fully converted to heat</td></tr>
+</tbody>
+</table></div></div></details>
 </section>
 
 <section class="q" id="PYQ-O01-1d">
@@ -1534,17 +1546,12 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-P13-2a">
 <div class="qhead"><span class="id">PYQ-P13-2a</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked 2 times: Jul 2025 UE21ME251A Q2.a (4m); Jul 2025 UE20ME202 Q2.a (4m) | Detailed topics: Statement of the first law for a cycle and for a non-cyclic process (with explanation of each term); Stored energy of a closed system</span></div>
 <div class="qtext"><p>Write the general equation of the first law of thermodynamics for a closed system undergoing a non-cyclic process, explaining each term. What is stored energy of a closed system? Explain.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>First law, closed system, non-cyclic process:</strong></p>
+<details open><summary>Solution</summary><div class="ans"><p><strong>First law (closed system, non-cyclic process):</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>E</mi><mn>2</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2} = (E_2 - E_1) + W_{1-2}</annotation></semantics></math></span></p>
-<p><strong>Terms:</strong></p>
-<ul>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2}</annotation></semantics></math></span>: heat transferred to the system in the process.</li>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">E_2 - E_1</annotation></semantics></math></span>: change of stored energy (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>K</mi><mi>E</mi><mo>+</mo><mi>P</mi><mi>E</mi><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">U + KE + PE + \ldots</annotation></semantics></math></span>).</li>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{1-2}</annotation></semantics></math></span>: work done by the system.</li>
-</ul>
-<p><strong>Definition (stored energy):</strong> the energy held within the system boundary.</p>
-<p><strong>Explanation:</strong> it is made of internal energy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> (molecular motion and forces), kinetic energy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12mV^2</annotation></semantics></math></span>, potential energy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">mgz</annotation></semantics></math></span> and other forms (magnetic, electrical, surface).</p>
+<p>Where: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{1-2}</annotation></semantics></math></span> = heat to the system, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">E_2 - E_1</annotation></semantics></math></span> = change of stored energy, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{1-2}</annotation></semantics></math></span> = work done by the system.</p>
+<p><strong>Definition (stored energy):</strong> all the energy held within the system boundary:</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>U</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><msup><mi>V</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">E = U + \tfrac12mV^2 + mgz</annotation></semantics></math></span></p>
+<p>Where: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> = internal energy, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12mV^2</annotation></semantics></math></span> = kinetic energy, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">mgz</annotation></semantics></math></span> = potential energy.</p>
 <p><strong>Conclusion:</strong> stored energy is a property, unlike heat and work.</p>
 <p>Method: <a href="Unit-1_Formulas-and-Methods.html#m11">formula page</a>.</p></div></details>
 </section>
@@ -1571,18 +1578,15 @@ table.t-wide.t10 math{font-size:1em}
 <section class="q" id="PYQ-O03-2a">
 <div class="qhead"><span class="id">PYQ-O03-2a</span><span class="mk">4 marks</span><span class="kind">Long answer</span><span class="src">Asked 2 times: Dec 2013 11ME203 Q2.a (4m); Dec 2011 10ME208 Q2.a (4m) | Detailed topics: Statement of the first law for a cycle and for a non-cyclic process (with explanation of each term)</span></div>
 <div class="qtext"><p>Write the first law of thermodynamics for a stationary closed system undergoing a non-cyclic process and explain the concept of internal energy of the system.</p></div>
-<details open><summary>Solution</summary><div class="ans"><p><strong>First law (stationary closed system, non-cyclic process):</strong> the heat supplied equals the rise of internal energy plus the work done.</p>
+<details open><summary>Solution</summary><div class="ans"><p><strong>First law (stationary closed system):</strong></p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>−</mo><mi>W</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">Q - W = \Delta U</annotation></semantics></math></span></p>
-<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> is the heat added, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> the work done by the system and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span> the change of internal energy (KE and PE changes are zero for a stationary system).</p>
-<p><strong>Definition (internal energy):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span> is the energy stored in the system because of the motion and configuration of its molecules: translation, rotation, vibration and intermolecular forces.</p>
+<p>Where: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> = heat added, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> = work done by the system, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span> = change of internal energy.</p>
+<p><strong>Definition (internal energy):</strong> the energy stored in a system by the motion and configuration of its molecules (translation, rotation, vibration, intermolecular forces).</p>
 <p><strong>Explanation:</strong></p>
 <ul>
 <li>It is a <strong>property</strong>: its change depends only on the end states.</li>
-<li>It is extensive; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">u = U/m</annotation></semantics></math></span> is the specific internal energy.</li>
-<li>For an ideal gas it depends on temperature only.</li>
+<li>For an ideal gas it depends on temperature only: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>m</mi><msub><mi>c</mi><mi>v</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dU = mc_v\,dT</annotation></semantics></math></span>.</li>
 </ul>
-<p><strong>Equation:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>m</mi><msub><mi>c</mi><mi>v</mi></msub><mtext> </mtext><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dU = mc_v\,dT</annotation></semantics></math></span> (ideal gas).</p>
-<p><strong>Conclusion:</strong> in a rigid vessel (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W = 0</annotation></semantics></math></span>) all the heat supplied raises the internal energy.</p>
 <p>Method: <a href="Unit-1_Formulas-and-Methods.html#m11">formula page</a>.</p></div></details>
 </section>
 
@@ -2203,11 +2207,11 @@ table.t-wide.t10 math{font-size:1em}
 <details open><summary>Solution</summary><div class="ans"><p><strong>Principle:</strong> energy is conserved, so every extra energy output needs extra energy input.</p>
 <p><strong>(i)</strong></p>
 <ul>
-<li><strong>Air conditioner on: yes</strong>, more fuel; the compressor takes power from the engine.</li>
-<li><strong>Lights on: yes</strong>, more fuel; the alternator loads the engine to supply the electricity.</li>
-<li><strong>Radio on while parked (engine off): no fuel</strong> is used then; the battery energy is drawn and must be replaced later by the engine.</li>
+<li><strong>Air conditioner on: yes</strong>, the compressor takes engine power.</li>
+<li><strong>Lights on: yes</strong>, the alternator loads the engine.</li>
+<li><strong>Radio while parked (engine off): no fuel then</strong>; the battery is drained and recharged later by the engine.</li>
 </ul>
-<p><strong>(ii)</strong> The ball and racquet exchange energy. At the sweet spot little energy goes into vibrating or turning the racquet, so more of the total energy stays as kinetic energy of the ball, which therefore leaves faster.</p>
+<p><strong>(ii)</strong> At the sweet spot little energy goes into vibrating or turning the racquet, so more of it stays as kinetic energy of the ball, which leaves faster.</p>
 <p>Method: <a href="Unit-1_Formulas-and-Methods.html#m8">formula page</a>.</p></div></details>
 </section>
 
